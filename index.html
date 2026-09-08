@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlace Operativo · Seguridad Privada</title>
+<meta name="description" content="Enlace Operativo de Seguridad Privada E.O.S.P., S.A. de C.V. Empresa 100% mexicana con más de 10 años de experiencia y permiso federal DGSP/193-16/3178 para todo el territorio nacional.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ENLACE OPERATIVO · SEGURIDAD PRIVADA
+   Sistema de diseño
+   ============================================================ */
+:root{
+  --accent:#15BCDF;
+  --accent-hover:#3fd0ef;
+  --accent-border:#0fa3c2;
+  --bg:#F2F1F0;      /* base clara */
+  --bg-2:#E7E6E5;    /* gris claro · secciones alternas */
+  --bg-3:#EDECEB;    /* gris muy claro · tarjetas sobre base */
+  --bg-4:#DEDDDC;    /* gris medio · separadores y zócalos */
+  --ink:#2b3033;
+  --ink-nav:#3a3a3a;
+  --gray:#6b6f72;
+  --dark:#1a1c1e;
+  --line:rgba(43,48,51,.14);
+  --pad-x:clamp(20px,9vw,118px);
+  --step:min(238px,28vw);
+  --step-sm:min(160px,18vw);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#F2F1F0;
+  font-family:'Quantico','Arial Narrow',sans-serif;
+  color:var(--gray);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:#3a3a3a;text-decoration:none}
+a:hover{color:#000}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:.98;
+  color:var(--ink);
+  margin:0;
+  font-weight:700;
+}
+p{margin:0}
+
+/* ---------- Botón principal (esquinas achaflanadas) ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:14px;
+  background:#15BCDF;
+  border:1px solid #0fa3c2;
+  color:#1a1c1e;
+  font-family:inherit;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;
+  padding:18px 34px;
+  font-size:clamp(13px,2.2vw,16px);
+  cursor:pointer;
+  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  box-shadow:0 0 0 1px rgba(21,188,223,.35), 0 10px 30px -12px rgba(15,163,194,.6);
+  transition:background .18s ease, box-shadow .18s ease;
+}
+.btn:hover{
+  background:#3fd0ef;color:#1a1c1e;
+  box-shadow:0 0 0 1px rgba(21,188,223,.55), 0 14px 38px -12px rgba(15,163,194,.8);
+}
+.btn .tail{width:22px;height:1px;background:#1a1c1e;display:block;flex:none}
+.btn-dark{
+  background:var(--dark);border-color:rgba(255,255,255,.25);color:#fff;
+  box-shadow:0 10px 30px -14px rgba(0,0,0,.6);
+}
+.btn-dark:hover{background:#2c3033;color:#fff}
+.btn-dark .tail{background:#15BCDF}
+
+/* ---------- Etiquetas de sección ---------- */
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent-border);
+  display:flex;align-items:center;gap:14px;margin-bottom:26px;
+}
+.eyebrow::after{content:"";flex:1;max-width:90px;height:1px;background:var(--accent);opacity:.5}
+.accent{color:#15BCDF}
+.indent{display:block;padding-left:var(--step-sm)}
+
+/* ============================================================
+   SECCIÓN 1 · HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  background:#F2F1F0;
+  overflow:hidden;
+}
+/* Video de fondo · sin recorte (contain, alto automático) */
+#heroVideo{
+  position:absolute;
+  top:0;right:-20%;width:99%;height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  z-index:0;
+}
+/* Velo sobre el 70% izquierdo · solo escritorio */
+.hero-scrim{
+  position:absolute;top:0;left:0;width:70%;height:100%;
+  z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#F2F1F0 0%,#F2F1F0 55%,rgba(242,241,240,.85) 78%,rgba(242,241,240,0) 100%);
+}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:relative;z-index:5;
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:clamp(20px,5vw,56px);
+  padding:clamp(20px,3vw,38px) clamp(20px,4vw,48px) 0;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:38px;height:38px;border-radius:50%;background:#111;
+  display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;
+}
+.brand-mark img{width:38px;height:38px;object-fit:contain}
+.brand-word{
+  font-size:clamp(16px,3.4vw,23px);font-weight:700;color:#111;
+  letter-spacing:.045em;line-height:1;text-transform:uppercase;white-space:nowrap;
+}
+.nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav-links a{
+  font-weight:700;font-size:clamp(12px,2.4vw,15px);
+  letter-spacing:.06em;color:#3a3a3a;white-space:nowrap;
+  text-transform:uppercase;
+}
+.nav-contact{
+  margin-left:auto;
+  display:inline-flex;align-items:center;gap:12px;
+  background:transparent;border:none;
+  color:#fff;font-family:inherit;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;font-size:13px;
+  padding:14px 26px;cursor:pointer;white-space:nowrap;
+  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition:background .18s ease;
+  text-shadow:0 1px 12px rgba(0,0,0,.4);
+}
+.nav-contact:hover{background:rgba(255,255,255,.14);color:#fff}
+.burger{
+  display:none;background:none;border:0;padding:8px;cursor:pointer;
+  flex-direction:column;gap:5px;margin-left:auto;
+}
+.burger span{display:block;width:22px;height:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.45)}
+.mobile-menu{
+  display:none;flex-direction:column;gap:18px;
+  padding:22px clamp(20px,4vw,48px) 4px;position:relative;z-index:6;
+}
+.mobile-menu a{color:#1a1c1e;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.mobile-menu.open{display:flex}
+
+/* ---------- Titular en escalera ---------- */
+.hero h1{
+  position:relative;z-index:4;
+  padding:min(clamp(40px,9vw,120px),9vh) 20px min(clamp(24px,4vw,44px),5vh) clamp(20px,9vw,118px);
+  font-size:min(clamp(34px,7.6vw,80px),9.2vh);
+}
+.hero h1 span{display:block}
+.hero h1 .s{padding-left:min(238px,28vw)}
+
+.hero-cta{
+  position:relative;z-index:4;
+  padding:0 20px min(clamp(36px,6vw,80px),7vh) calc(clamp(20px,9vw,118px) + min(238px,28vw));
+}
+.hero-note{
+  margin-top:18px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gray);line-height:1.8;
+}
+.hero-note b{color:var(--ink);font-weight:700}
+
+/* ============================================================
+   Barra de cifras
+   ============================================================ */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg-3);
+}
+.stat{padding:26px var(--pad-x) 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat:not(:first-child){padding-left:clamp(16px,3vw,34px)}
+.stat b{
+  display:block;font-size:clamp(26px,4vw,44px);font-weight:700;color:var(--ink);
+  line-height:.98;letter-spacing:.01em;
+}
+.stat b em{font-style:normal;color:#15BCDF}
+.stat span{
+  display:block;margin-top:10px;font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gray);line-height:1.5;
+}
+
+/* ============================================================
+   SECCIÓN 2 · QUIÉNES SOMOS
+   ============================================================ */
+.about{
+  display:flex;flex-wrap:wrap;align-items:center;gap:40px;
+  background:linear-gradient(180deg,#F2F1F0 0%,#EFEEED 18%,#EAE9E8 100%);
+  padding:clamp(60px,10vw,140px) 0 clamp(30px,5vw,70px) clamp(20px,9vw,118px);
+}
+.about-col{flex:1 1 420px;min-width:300px}
+.about h2{font-size:clamp(34px,6.5vw,72px)}
+.about h2 span{display:block}
+.about h2 .s{padding-left:min(160px,18vw)}
+.about p.lead{
+  max-width:520px;margin:32px 0 0 min(160px,18vw);
+  font-size:clamp(14px,1.6vw,17px);line-height:1.7;color:#6b6f72;
+}
+.about p.lead + p.lead{margin-top:18px}
+.about .btn{margin:36px 0 0 min(160px,18vw)}
+.about-media{flex:1 1 360px;min-width:280px;display:flex;justify-content:flex-end;position:relative}
+.about-media video{width:100%;max-width:644px;height:auto}
+.about-media .tint{
+  position:absolute;top:0;right:0;width:100%;max-width:644px;height:100%;
+  background:#15BCDF;mix-blend-mode:hue;pointer-events:none;z-index:1;
+}
+
+/* ============================================================
+   Secciones genéricas
+   ============================================================ */
+.sec{padding:clamp(64px,9vw,128px) var(--pad-x)}
+.sec--alt{background:var(--bg-2)}
+.sec--soft{background:linear-gradient(180deg,#F2F1F0 0%,#EAE9E8 100%)}
+.sec--dark{background:var(--dark);color:#a9b0b4}
+.sec--dark h2,.sec--dark h3,.sec--dark h4{color:#fff}
+.sec--dark .eyebrow{color:#15BCDF}
+.sec-head{max-width:1240px;margin:0 auto}
+.sec-head h2{font-size:clamp(30px,5.2vw,58px)}
+.sec-head h2 span{display:block}
+.sec-head .sub{
+  max-width:620px;margin-top:26px;margin-left:var(--step-sm);
+  font-size:clamp(14px,1.6vw,16.5px);line-height:1.75;
+}
+.wrap{max-width:1240px;margin:0 auto}
+.mt{margin-top:clamp(38px,5vw,68px)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.cell{background:#F2F1F0;padding:clamp(24px,3vw,38px)}
+.sec:not(.sec--alt) .cell{background:var(--bg-3)}
+.cell .num{
+  font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--accent-border);
+  display:block;margin-bottom:16px;
+}
+.cell h3{font-size:clamp(16px,2vw,21px);margin-bottom:12px}
+.cell p{font-size:14px;line-height:1.7}
+
+/* Servicios */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc-item{
+  background:var(--bg-3);border:1px solid var(--line);
+  padding:26px 22px 24px;position:relative;
+  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition:transform .2s ease, border-color .2s ease;
+}
+.sec--alt .svc-item{background:#F2F1F0}
+.sec--soft .svc-item{background:#F4F3F2}
+.svc-item:hover{transform:translateY(-3px);border-color:#15BCDF}
+.svc-item .ico{color:var(--accent-border);margin-bottom:18px;display:block}
+.svc-item h3{font-size:14.5px;letter-spacing:.06em;line-height:1.25}
+
+/* Servicios especializados */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.spec-card{background:var(--bg-3);border:1px solid var(--line);overflow:hidden}
+.sec--alt .spec-card{background:#F2F1F0}
+.spec-card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dcdad9}
+.spec-card .ph img{width:100%;height:100%;object-fit:cover}
+.spec-card .txt{padding:26px 24px 30px}
+.spec-card h3{font-size:clamp(16px,2vw,20px);margin-bottom:14px}
+.spec-card p{font-size:14px;line-height:1.7}
+
+/* Personal */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  font-size:14.5px;line-height:1.6;
+}
+.ticks li::before{
+  content:"";flex:none;width:8px;height:8px;margin-top:6px;background:#15BCDF;
+  clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.specs{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.specs li{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13.5px;
+}
+.specs li b{
+  font-weight:700;letter-spacing:.14em;font-size:10.5px;text-transform:uppercase;
+  color:#15BCDF;flex:none;padding-top:3px;
+}
+.specs li span{text-align:right;color:#e6eaec}
+.sub-label{font-size:11px;letter-spacing:.2em;color:#15BCDF;margin-bottom:8px;text-transform:uppercase;font-weight:700}
+
+/* Uniformes */
+.unis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.uni{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:26px 22px 28px;text-align:center}
+.uni .figs{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:260px;margin-bottom:22px}
+.uni .figs img{height:100%;width:auto;max-width:48%;object-fit:contain}
+.uni h3{font-size:16px;letter-spacing:.1em;margin-bottom:12px}
+.uni p{font-size:13.5px;line-height:1.7}
+
+/* Equipo y tecnología */
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.tech .cell h3{font-size:15px;letter-spacing:.05em}
+.tech .cell p{font-size:13.5px}
+
+/* Unidades */
+.fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center}
+.fleet div{
+  background:var(--bg-3);border:1px solid var(--line);padding:18px;
+  display:flex;align-items:center;justify-content:center;min-height:130px;
+}
+.fleet img{max-height:96px;width:auto;object-fit:contain}
+
+/* Autorizaciones */
+.perms{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.12)}
+.perm{background:var(--dark);padding:24px clamp(20px,2.4vw,32px)}
+.perm h3{font-size:14.5px;letter-spacing:.06em;margin-bottom:10px}
+.perm code{
+  font-family:inherit;font-size:13px;color:#15BCDF;
+  letter-spacing:.04em;display:block;margin-bottom:6px;
+}
+.perm p{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7e878c}
+.modality{
+  margin-top:26px;border:1px solid #0fa3c2;padding:20px 24px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#15BCDF;line-height:1.8;
+}
+
+/* Cobertura */
+.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.cover .map img{width:100%;max-width:560px;margin:0 auto;filter:contrast(1.05)}
+.states{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.states div{
+  background:var(--bg-3);padding:16px 18px;font-size:13.5px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink);font-weight:700;
+  display:flex;align-items:center;gap:12px;
+}
+.states div::before{content:"";width:6px;height:6px;background:#15BCDF;flex:none}
+
+/* Clientes */
+.logos{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line)}
+.logos div{
+  background:#F2F1F0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:22px;
+}
+.logos img{
+  max-height:100%;max-width:100%;width:auto;object-fit:contain;
+  filter:grayscale(1);opacity:.62;transition:filter .25s ease,opacity .25s ease;
+}
+.logos div:hover img{filter:none;opacity:1}
+
+/* Contacto */
+.contact{background:var(--dark);color:#a9b0b4;padding:clamp(64px,9vw,128px) var(--pad-x)}
+.contact h2{font-size:clamp(30px,5.2vw,58px)}
+.contact h2 span{display:block}
+.contact .eyebrow{color:#15BCDF}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:clamp(38px,5vw,64px)}
+.cbox{background:var(--dark);padding:28px clamp(18px,2vw,28px)}
+.cbox h4{font-size:10.5px;letter-spacing:.2em;color:#15BCDF;margin-bottom:16px}
+.cbox p,.cbox a{font-size:14px;line-height:1.85;color:#e6eaec;display:block;word-break:break-word}
+.cbox a:hover{color:#15BCDF}
+.contact-cta{margin-top:clamp(34px,4vw,52px);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.foot{
+  background:#111315;color:#6b7477;padding:26px var(--pad-x);
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.foot a{color:#6b7477}
+.foot a:hover{color:#15BCDF}
+
+/* Aparición al hacer scroll · visible por defecto, se oculta solo si JS lo activa */
+.rv{opacity:1;transform:none}
+html.reveal-ready .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+html.reveal-ready .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.reveal-ready .rv{opacity:1;transform:none;transition:none}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1100px){
+  .tech,.svc,.fleet{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .spec,.unis,.grid-3{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .cover{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-right:0}
+}
+
+/* Punto de quiebre móvil · 700px */
+@media (max-width:700px){
+  :root{--pad-x:20px;--step-sm:0px}
+  .nav-links,.nav-contact{display:none}
+  .burger{display:flex}
+  .burger span{background:#1a1c1e;box-shadow:none}
+
+  /* El video va arriba, sin recorte, y el texto queda por debajo */
+  #heroVideo{top:0;left:-12%;right:auto;width:119%}
+  .hero-scrim{display:none}
+  .hero h1{
+    /* el titular arranca justo debajo del video (119vw de ancho, 16:9 → 67vw
+       de alto), descontando la altura de la barra de navegación */
+    margin-top:calc(67vw - 34px);
+    padding:0 20px 28px 20px;
+    font-size:clamp(34px,10vw,56px);
+  }
+  .hero h1 .s{padding-left:34px}
+  .hero-cta{padding:0 20px 44px 34px}
+
+  .two,.tech,.svc,.fleet,.perms,.states{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0}
+  .about{padding:clamp(50px,10vw,90px) 0 40px 20px}
+  .uni .figs{height:220px}
+  .sec-head .sub,.about p.lead,.about .btn{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SECCIÓN 1 · HERO
+     ============================================================ -->
+<header class="hero" id="inicio">
+  <video id="heroVideo"
+         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260823_050407_500d0339-ab28-41c1-9688-132a74a3b5aa.mp4"
+         autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-scrim"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark"><img src="img/logo.png" alt="Enlace Operativo"></span>
+      <span class="brand-word">Enlace Operativo</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#empresa">Empresa</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#cobertura">Cobertura</a></li>
+    </ul>
+    <a class="nav-contact" href="#contacto">
+      <svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="0.7" y="0.7" width="15.6" height="11.6"/>
+        <path d="M0.9 1.2 L8.5 7 L16.1 1.2"/>
+      </svg>
+      Contáctanos
+    </a>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mmenu">
+    <a href="#empresa">Empresa</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#personal">Personal</a>
+    <a href="#autorizaciones">Autorizaciones</a>
+    <a href="#cobertura">Cobertura</a>
+    <a href="#contacto">Contáctanos</a>
+  </div>
+
+  <h1>
+    <span>Seguridad</span>
+    <span>Privada</span>
+    <span>Que</span>
+    <span class="s">Protege</span>
+    <span class="s">Lo Que</span>
+    <span class="s accent">Más Valoras</span>
+  </h1>
+
+  <div class="hero-cta">
+    <a class="btn" href="#contacto">Solicitar propuesta <span class="tail"></span></a>
+    <p class="hero-note">
+      Empresa 100% mexicana · <b>Más de 10 años</b> de experiencia<br>
+      Permiso federal <b>DGSP/193-16/3178</b> · Todo el territorio nacional
+    </p>
+  </div>
+</header>
+
+<!-- Barra de cifras -->
+<section class="stats">
+  <div class="stat"><b><em>+</em>10</b><span>Años de experiencia</span></div>
+  <div class="stat"><b>12</b><span>Estados con cobertura</span></div>
+  <div class="stat"><b>9</b><span>Autorizaciones vigentes</span></div>
+  <div class="stat"><b>24<em>/</em>7</b><span>Operación y supervisión</span></div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 2 · QUIÉNES SOMOS
+     ============================================================ -->
+<section class="about" id="empresa">
+  <div class="about-col">
+    <p class="eyebrow">01 · Quiénes somos</p>
+    <h2>
+      <span>Quiénes</span>
+      <span class="s accent">Somos</span>
+    </h2>
+    <p class="lead">
+      Enlace Operativo de Seguridad Privada, E.O.S.P., S.A. de C.V. es una empresa 100% mexicana
+      con experiencia operando, administrando y dirigiendo empresas de seguridad privada en
+      México. Eso nos permite ofrecer servicios profesionales que cumplen con todas las
+      normativas vigentes, para tranquilidad de nuestros clientes.
+    </p>
+    <p class="lead">
+      Desarrollamos procesos que garantizan nuestra propuesta técnica como la mejor, basada en
+      nuestro conocimiento en la materia y en nuestras certificaciones.
+    </p>
+    <a class="btn" href="#servicios">Conocer más <span class="tail"></span></a>
+  </div>
+  <div class="about-media">
+    <video id="aboutVideo"
+           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260823_063501_2e2c8971-de1e-473a-8611-a0c9ae7ee186.mp4"
+           autoplay muted loop playsinline preload="auto"></video>
+    <span class="tint"></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · PILARES
+     ============================================================ -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="grid-3 rv">
+      <div class="cell">
+        <span class="num">01</span>
+        <h3>Eficiencia</h3>
+        <p>Construimos un futuro más eficiente, adaptable y seguro para nuestros clientes.</p>
+      </div>
+      <div class="cell">
+        <span class="num">02</span>
+        <h3>Confianza</h3>
+        <p>Confía en nosotros para proteger lo que más valoras, con profesionalismo y dedicación.</p>
+      </div>
+      <div class="cell">
+        <span class="num">03</span>
+        <h3>Garantía</h3>
+        <p>Procesos y certificaciones que respaldan cada propuesta técnica que presentamos.</p>
+      </div>
+    </div>
+
+    <div class="sec-head mt rv">
+      <p class="eyebrow">02 · Nuestra empresa</p>
+      <h2>
+        <span>Experiencia, compromiso</span>
+        <span class="indent accent">y personalización</span>
+      </h2>
+    </div>
+
+    <div class="grid-3 mt rv">
+      <div class="cell">
+        <span class="num">01 · Experiencia</span>
+        <h3>+10 años en el sector</h3>
+        <p>Más de 10 años en el servicio de seguridad privada, con la autorización
+           DGSP/193-16/3178 expedida por la Comisión Nacional de Seguridad.</p>
+      </div>
+      <div class="cell">
+        <span class="num">02 · Compromiso</span>
+        <h3>Bienestar y patrimonio</h3>
+        <p>Comprometidos con la protección del bienestar físico y patrimonial de nuestros
+           clientes, con un alto nivel de selección, capacitación y supervisión del personal.</p>
+      </div>
+      <div class="cell">
+        <span class="num">03 · Personalización</span>
+        <h3>Seguridad a la medida</h3>
+        <p>Realizamos los estudios adecuados de resguardo y control para entregar la estructura
+           que demanda cada cliente, con seguridad a la medida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · SERVICIOS
+     ============================================================ -->
+<section class="sec sec--soft" id="servicios">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">03 · Servicios</p>
+      <h2>
+        <span>Soluciones para cada</span>
+        <span class="indent accent">tipo de instalación</span>
+      </h2>
+      <p class="sub">
+        Cubrimos instalaciones de cualquier giro con estructuras de seguridad diseñadas a la
+        medida de cada operación, del control de accesos a la protección de personas.
+      </p>
+    </div>
+
+    <div class="svc mt rv">
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="12" height="20"/><path d="M15 8h6v14H3"/><path d="M6 6h3M6 10h3M6 14h3M18 12h1M18 16h1"/></svg>
+        <h3>Oficinas</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 22V6l8-4 8 4v16"/><path d="M9 22v-6h6v6"/><path d="M8 10h2M14 10h2"/></svg>
+        <h3>Corporativos</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18l-1 13H4L3 9z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Centros comerciales</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 21V10l7 4V10l7 4V6l6 3v12z"/><path d="M2 21h20"/></svg>
+        <h3>Industrias</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg>
+        <h3>Zona habitacional</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v14H3z"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12h6"/></svg>
+        <h3>Tiendas departamentales</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 4 5v7c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Escoltas</h3>
+      </div>
+      <div class="svc-item">
+        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+        <h3>Protección de personal</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5 · SERVICIOS ESPECIALIZADOS
+     ============================================================ -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">04 · Servicios especializados</p>
+      <h2>
+        <span>Protección diseñada</span>
+        <span class="indent accent">para cada entorno</span>
+      </h2>
+    </div>
+
+    <div class="spec mt rv">
+      <article class="spec-card">
+        <div class="ph"><img src="img/centro-comercial.jpg" alt="Guardia en centro comercial"></div>
+        <div class="txt">
+          <h3>Centros comerciales</h3>
+          <p>Protección especializada para establecimientos comerciales, garantizando el control
+             de accesos y la tranquilidad de sus clientes.</p>
+        </div>
+      </article>
+      <article class="spec-card">
+        <div class="ph"><img src="img/residencial.jpg" alt="Control de acceso en zona residencial"></div>
+        <div class="txt">
+          <h3>Residencial de élite</h3>
+          <p>Guardias altamente entrenados para comunidades exclusivas y fraccionamientos
+             privados, con vigilancia las 24 horas.</p>
+        </div>
+      </article>
+      <article class="spec-card">
+        <div class="ph"><img src="img/corporativo.jpg" alt="Vigilancia en instalación corporativa"></div>
+        <div class="txt">
+          <h3>Empresas líderes</h3>
+          <p>Soluciones a la medida para salvaguardar instalaciones, oficinas y activos
+             industriales con tecnología de vanguardia.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 · PERSONAL CALIFICADO · PERFIL · UNIFORMES
+     ============================================================ -->
+<section class="sec sec--dark" id="personal">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">05 · Personal calificado</p>
+      <h2>
+        <span>Capacitación</span>
+        <span class="indent accent">permanente</span>
+      </h2>
+      <p class="sub">
+        Mantenemos capacitación constante en todo nuestro personal. Todo el equipo cuenta con
+        uniforme y equipo necesarios para garantizar un servicio de excelencia.
+      </p>
+    </div>
+
+    <div class="two mt rv">
+      <div>
+        <p class="sub-label">Programa de capacitación</p>
+        <ul class="ticks">
+          <li>Derechos humanos y trato digno</li>
+          <li>Reglamento para el personal de seguridad</li>
+          <li>Técnicas de defensa · preparación física y táctica</li>
+          <li>Curso básico de Protección Civil</li>
+          <li>Conocimiento del equipamiento y herramientas de trabajo</li>
+          <li>Procedimientos y protocolos de seguridad</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-label">06 · Perfil del elemento</p>
+        <ul class="specs">
+          <li><b>Puesto</b><span>Guardia de Seguridad</span></li>
+          <li><b>Rama</b><span>Servicio</span></li>
+          <li><b>Horario</b><span>12 x 12</span></li>
+          <li><b>Sexo</b><span>Indistinto</span></li>
+          <li><b>Edad</b><span>De 30 a 45 años</span></li>
+          <li><b>Estatura</b><span>Mín. 1.70 m masculino · 1.60 m femenino</span></li>
+          <li><b>Escolaridad</b><span>Mínima nivel preparatoria</span></li>
+          <li><b>Experiencia</b><span>Mínima de seis meses en vigilancia (deseable)</span></li>
+          <li><b>Actitudes</b><span>Buena presentación · iniciativa · trato amable ·
+              disponibilidad de horario · tolerancia a la frustración</span></li>
+        </ul>
+        <p style="margin-top:22px;font-size:13.5px;line-height:1.75;color:#8f989c">
+          <b style="color:#e6eaec;font-weight:700">Objetivo del puesto.</b>
+          Cumplir las políticas, consignas y procedimientos de seguridad patrimonial, reportando
+          y canalizando de forma oportuna y efectiva los incidentes del servicio asignado;
+          resguardar los bienes materiales y la integridad del personal mediante bitácoras,
+          rondines y cumplimiento de consignas.
+        </p>
+      </div>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:clamp(56px,7vw,96px)">
+      <p class="eyebrow">07 · Uniformes</p>
+      <h2>
+        <span>Imagen uniforme</span>
+        <span class="indent accent">en cada servicio</span>
+      </h2>
+    </div>
+
+    <div class="unis mt rv">
+      <div class="uni">
+        <div class="figs">
+          <img src="img/uni-elite-h.png" alt="Uniforme élite masculino">
+          <img src="img/uni-elite-m.png" alt="Uniforme élite femenino">
+        </div>
+        <h3>Élite · traje</h3>
+        <p>Saco y chaleco con distintivos, camisa blanca, pantalón negro, corbata roja, zapatos
+           negros y credencial de empleado.</p>
+      </div>
+      <div class="uni">
+        <div class="figs">
+          <img src="img/uni-pietierra-m.png" alt="Uniforme pie tierra">
+        </div>
+        <h3>Pie tierra</h3>
+        <p>Pantalón y camisola manga corta con distintivos, chamarra, quepí, zapatos negros y
+           credencial de empleado.</p>
+      </div>
+      <div class="uni">
+        <div class="figs">
+          <img src="img/uni-comando-h.png" alt="Uniforme comando masculino">
+          <img src="img/uni-comando-m.png" alt="Uniforme comando femenino">
+        </div>
+        <h3>Comando</h3>
+        <p>Pantalón de comando, playera manga corta blanca, chamarra y gorra con distintivos,
+           botas negras y credencial de empleado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7 · EQUIPO Y TECNOLOGÍA · UNIDADES
+     ============================================================ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">08 · Equipo y tecnología</p>
+      <h2>
+        <span>Estructuras de seguridad</span>
+        <span class="indent accent">personalizadas</span>
+      </h2>
+      <p class="sub">
+        Adecuamos cada proyecto a sus necesidades específicas, por lo cual contamos con el
+        equipamiento de comunicación, tecnología y movilidad que se requiera.
+      </p>
+    </div>
+
+    <div class="tech mt rv">
+      <div class="cell"><span class="num">01</span><h3>Radios de frecuencia</h3><p>Comunicación inmediata entre elementos y central.</p></div>
+      <div class="cell"><span class="num">02</span><h3>Comunicación vía celular</h3><p>Respuesta y reporte inmediato con el cliente.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Cámaras de vigilancia</h3><p>Monitoreo y sistemas de control avanzados.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Vehículos de supervisión</h3><p>Supervisión efectiva y presencia en sitio.</p></div>
+      <div class="cell"><span class="num">05</span><h3>Motocicletas</h3><p>Movilidad rápida en rondines y traslados.</p></div>
+      <div class="cell"><span class="num">06</span><h3>Puntos automatizados de rondín</h3><p>Trazabilidad y control de recorridos.</p></div>
+      <div class="cell"><span class="num">07</span><h3>Sistemas de control y CCTV</h3><p>Diseño de sistemas de control y videovigilancia.</p></div>
+      <div class="cell"><span class="num">08</span><h3>Supervisión 24/7</h3><p>Operación y soporte permanente en cada plaza.</p></div>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:clamp(56px,7vw,96px)">
+      <p class="eyebrow">09 · Unidades de supervisión</p>
+      <h2>
+        <span>Flotilla rotulada</span>
+        <span class="indent accent">y en operación</span>
+      </h2>
+      <p class="sub">
+        Unidades identificadas con la imagen institucional, dedicadas a la supervisión permanente
+        de los servicios en cada plaza y al soporte de rondines y relevos.
+      </p>
+    </div>
+
+    <div class="fleet mt rv">
+      <div><img src="img/unidad-1.png" alt="Unidad de supervisión"></div>
+      <div><img src="img/unidad-2.png" alt="Unidad de supervisión"></div>
+      <div><img src="img/unidad-3.png" alt="Unidad de supervisión"></div>
+      <div><img src="img/unidad-4.png" alt="Unidad de supervisión"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8 · AUTORIZACIONES
+     ============================================================ -->
+<section class="sec sec--dark" id="autorizaciones">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">10 · Autorizaciones y certificaciones</p>
+      <h2>
+        <span>Permisos federales,</span>
+        <span class="indent accent">estatales y municipales</span>
+      </h2>
+    </div>
+
+    <div class="perms mt rv">
+      <div class="perm">
+        <h3>Federal · Comisión Nacional de Seguridad</h3>
+        <code>DGSP/193-16/3178 · Exp. 193/2016</code>
+        <p>Registro federal permanente · Todo el territorio nacional</p>
+      </div>
+      <div class="perm">
+        <h3>Ciudad de México · SSC</h3>
+        <code>Permiso 1022-17 · Exp. 4563-17</code>
+        <p>Revalidado 24 · nov · 2024</p>
+      </div>
+      <div class="perm">
+        <h3>Estado de México</h3>
+        <code>SS/087/23-10/II-SP-RA-I</code>
+        <p>Vigencia 03 · oct · 2023 al 03 · oct · 2025</p>
+      </div>
+      <div class="perm">
+        <h3>Nuevo León · DCSESSP</h3>
+        <code>DCSESPNL/223-24/II</code>
+        <p>Revalidación anual 2024 · 2025</p>
+      </div>
+      <div class="perm">
+        <h3>Guanajuato</h3>
+        <code>Registro 3.20.III.16.23</code>
+        <p>Vigencia 15 · jul · 2024 al 15 · jul · 2025</p>
+      </div>
+      <div class="perm">
+        <h3>Municipio de León, Gto.</h3>
+        <code>ID CM:SSPPC.2020.II.916/2</code>
+        <p>Conformidad municipal</p>
+      </div>
+      <div class="perm">
+        <h3>Nayarit · SSPC</h3>
+        <code>NAY-SSPC/DGN-SP-018-23-I</code>
+        <p>Revalidación 2025</p>
+      </div>
+      <div class="perm">
+        <h3>Michoacán de Ocampo</h3>
+        <code>SSPSP-0062025</code>
+        <p>Vigencia 13 · mar · 2025 al 13 · mar · 2026</p>
+      </div>
+      <div class="perm">
+        <h3>Querétaro · SSC</h3>
+        <code>S.S.C./S.S.P./657</code>
+        <p>Vigilancia en inmuebles</p>
+      </div>
+      <div class="perm">
+        <h3>REPSE · STPS</h3>
+        <code>STPS/UTD/DGIFT/AR142764/2024</code>
+        <p>Folio de ingreso 35946</p>
+      </div>
+    </div>
+
+    <p class="modality rv">
+      Modalidad autorizada: II. Seguridad privada en los bienes ·
+      Vigilancia y protección de bienes
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     9 · COBERTURA NACIONAL
+     ============================================================ -->
+<section class="sec sec--soft" id="cobertura">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">11 · Cobertura nacional</p>
+      <h2>
+        <span>Presencia en 12 estados</span>
+        <span class="indent accent">de la República</span>
+      </h2>
+      <p class="sub">
+        Contamos con permiso federal para prestar servicios en todo el territorio nacional y con
+        presencia operativa y atención localizada en los siguientes estados.
+      </p>
+    </div>
+
+    <div class="cover mt rv">
+      <div class="map"><img src="img/mapa.png" alt="Mapa de cobertura de Enlace Operativo en México"></div>
+      <div class="states">
+        <div>Estado de México</div>
+        <div>Ciudad de México</div>
+        <div>Nuevo León</div>
+        <div>San Luis Potosí</div>
+        <div>Aguascalientes</div>
+        <div>Zacatecas</div>
+        <div>Jalisco</div>
+        <div>Michoacán</div>
+        <div>Guanajuato</div>
+        <div>Querétaro</div>
+        <div>Nayarit</div>
+        <div>Morelos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · VÍNCULO COMERCIAL
+     ============================================================ -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">12 · Vínculo comercial</p>
+      <h2>
+        <span>Clientes que confían</span>
+        <span class="indent accent">en nosotros</span>
+      </h2>
+      <p class="sub">
+        Relaciones comerciales basadas en la confianza y el compromiso, con soluciones
+        personalizadas respaldadas por nuestra experiencia en el sector.
+      </p>
+    </div>
+
+    <div class="logos mt rv">
+      <div><img src="img/clientes/tv-azteca.png" alt="TV Azteca"></div>
+      <div><img src="img/clientes/grupo-salinas.png" alt="Grupo Salinas"></div>
+      <div><img src="img/clientes/chedraui.png" alt="Chedraui"></div>
+      <div><img src="img/clientes/fresko.png" alt="Fresko La Comer"></div>
+      <div><img src="img/clientes/uam.png" alt="Universidad Autónoma Metropolitana"></div>
+      <div><img src="img/clientes/ampm.png" alt="Grupo AMPM"></div>
+      <div><img src="img/clientes/stiva.png" alt="Stiva"></div>
+      <div><img src="img/clientes/puerto-madero.png" alt="Puerto Madero"></div>
+      <div><img src="img/clientes/garibaldi.png" alt="Garibaldi"></div>
+      <div><img src="img/clientes/las-alcobas.png" alt="Las Alcobas"></div>
+      <div><img src="img/clientes/polarea.png" alt="Polárea Nuevo Polanco"></div>
+      <div><img src="img/clientes/citadina.png" alt="Citadina"></div>
+      <div><img src="img/clientes/marilys.png" alt="Marilys Banquetes"></div>
+      <div><img src="img/clientes/ipanti.png" alt="Escuela Ipanti"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 · CONTACTO
+     ============================================================ -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow">13 · Contacto</p>
+    <h2>
+      <span>Hablemos de</span>
+      <span class="indent accent">su seguridad</span>
+    </h2>
+
+    <div class="contact-grid">
+      <div class="cbox">
+        <h4>Teléfonos</h4>
+        <a href="tel:+525511062161">55 1106 2161</a>
+        <a href="tel:+525591307754">55 9130 7754</a>
+        <h4 style="margin-top:22px">WhatsApp</h4>
+        <a href="https://wa.me/525551952023" target="_blank" rel="noopener">55 5195 2023</a>
+      </div>
+      <div class="cbox">
+        <h4>Dirección</h4>
+        <p>Río Volga 3 Bis, 2º piso<br>Col. Cuauhtémoc, Del. Cuauhtémoc<br>CDMX · C.P. 06500</p>
+        <h4 style="margin-top:22px">Horario de atención</h4>
+        <p>Lunes a viernes<br>9:00 a 18:00 hrs</p>
+      </div>
+      <div class="cbox">
+        <h4>Correo electrónico</h4>
+        <a href="mailto:seguridadprivadaenlaceoperativo@gmail.com">seguridadprivadaenlaceoperativo@gmail.com</a>
+        <a href="mailto:admon.enlaceoperativo@hotmail.com">admon.enlaceoperativo@hotmail.com</a>
+        <a href="mailto:asis.enlaceoperativo@eosp.mx">asis.enlaceoperativo@eosp.mx</a>
+        <a href="mailto:quejasysugerenciasenlace@eosp.mx">quejasysugerenciasenlace@eosp.mx</a>
+      </div>
+      <div class="cbox">
+        <h4>Sitio web</h4>
+        <a href="http://www.enlaceoperativoseguridad.com" target="_blank" rel="noopener">enlaceoperativoseguridad.com</a>
+        <h4 style="margin-top:22px">Redes sociales</h4>
+        <p>Facebook · Instagram<br>TikTok · YouTube<br>
+          <span style="color:#7e878c;font-size:12.5px">Seguridad Privada Enlace Operativo</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <a class="btn" href="https://wa.me/525551952023" target="_blank" rel="noopener">
+        Escribir por WhatsApp <span class="tail"></span>
+      </a>
+      <a class="btn btn-dark" href="mailto:seguridadprivadaenlaceoperativo@gmail.com">
+        Enviar correo <span class="tail"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Enlace Operativo de Seguridad Privada · E.O.S.P., S.A. de C.V.</span>
+  <span>Permiso federal DGSP/193-16/3178</span>
+  <span>Río Volga 3 Bis · CDMX</span>
+</footer>
+
+<script>
+/* ------------------------------------------------------------
+   Menú móvil
+   ------------------------------------------------------------ */
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('mmenu');
+  if(!b||!m) return;
+  b.addEventListener('click',function(){
+    var open=m.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+  m.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}
+  });
+})();
+
+/* ------------------------------------------------------------
+   Reproducción robusta de los videos de fondo: siempre en
+   silencio antes de reproducir, reintento cada segundo y al
+   primer click / touch del visitante.
+   ------------------------------------------------------------ */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  if(!vids.length) return;
+  function play(){
+    vids.forEach(function(v){
+      try{
+        v.muted=true;
+        var p=v.play();
+        if(p&&typeof p.catch==='function'){p.catch(function(){});}
+      }catch(e){}
+    });
+  }
+  play();
+  setInterval(play,1000);
+  document.addEventListener('click',play);
+  document.addEventListener('touchstart',play);
+})();
+
+/* ------------------------------------------------------------
+   Aparición al hacer scroll · con red de seguridad para que
+   ningún bloque pueda quedarse invisible.
+   ------------------------------------------------------------ */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!els.length) return;
+  function showAll(){els.forEach(function(el){el.classList.add('in');});}
+  if(!('IntersectionObserver' in window)){showAll();return;}
+  document.documentElement.classList.add('reveal-ready');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  els.forEach(function(el){io.observe(el);});
+  function sweep(){
+    var vh=window.innerHeight||0;
+    els.forEach(function(el){
+      if(el.classList.contains('in')) return;
+      var r=el.getBoundingClientRect();
+      if(r.top<vh*0.92 && r.bottom>0){el.classList.add('in');}
+    });
+  }
+  window.addEventListener('scroll',sweep,{passive:true});
+  window.addEventListener('resize',sweep);
+  sweep();
+  setTimeout(sweep,600);
+  setTimeout(showAll,3000);
+})();
+</script>
+</body>
+</html>
