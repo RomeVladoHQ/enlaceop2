@@ -1,1136 +1,436 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlace Operativo · Seguridad Privada</title>
 <meta name="description" content="Enlace Operativo de Seguridad Privada E.O.S.P., S.A. de C.V. Empresa 100% mexicana con más de 10 años de experiencia y permiso federal DGSP/193-16/3178 para todo el territorio nacional.">
-<link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   ENLACE OPERATIVO · SEGURIDAD PRIVADA
-   Sistema de diseño
-   ============================================================ */
-:root{
-  --accent:#15BCDF;
-  --accent-hover:#3fd0ef;
-  --accent-border:#0fa3c2;
-  --bg:#F2F1F0;      /* base clara */
-  --bg-2:#E7E6E5;    /* gris claro · secciones alternas */
-  --bg-3:#EDECEB;    /* gris muy claro · tarjetas sobre base */
-  --bg-4:#DEDDDC;    /* gris medio · separadores y zócalos */
-  --ink:#2b3033;
-  --ink-nav:#3a3a3a;
-  --gray:#6b6f72;
-  --dark:#1a1c1e;
-  --line:rgba(43,48,51,.14);
-  --pad-x:clamp(20px,9vw,118px);
-  --step:min(238px,28vw);
-  --step-sm:min(160px,18vw);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:#F2F1F0;
-  font-family:'Quantico','Arial Narrow',sans-serif;
-  color:var(--gray);
-  -webkit-font-smoothing:antialiased;
-}
-a{color:#3a3a3a;text-decoration:none}
-a:hover{color:#000}
-img{max-width:100%;display:block}
-h1,h2,h3,h4{
-  text-transform:uppercase;
-  letter-spacing:.01em;
-  line-height:.98;
-  color:var(--ink);
-  margin:0;
-  font-weight:700;
-}
-p{margin:0}
-
-/* ---------- Botón principal (esquinas achaflanadas) ---------- */
-.btn{
-  display:inline-flex;align-items:center;gap:14px;
-  background:#15BCDF;
-  border:1px solid #0fa3c2;
-  color:#1a1c1e;
-  font-family:inherit;font-weight:700;
-  text-transform:uppercase;letter-spacing:.14em;
-  padding:18px 34px;
-  font-size:clamp(13px,2.2vw,16px);
-  cursor:pointer;
-  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-  box-shadow:0 0 0 1px rgba(21,188,223,.35), 0 10px 30px -12px rgba(15,163,194,.6);
-  transition:background .18s ease, box-shadow .18s ease;
-}
-.btn:hover{
-  background:#3fd0ef;color:#1a1c1e;
-  box-shadow:0 0 0 1px rgba(21,188,223,.55), 0 14px 38px -12px rgba(15,163,194,.8);
-}
-.btn .tail{width:22px;height:1px;background:#1a1c1e;display:block;flex:none}
-.btn-dark{
-  background:var(--dark);border-color:rgba(255,255,255,.25);color:#fff;
-  box-shadow:0 10px 30px -14px rgba(0,0,0,.6);
-}
-.btn-dark:hover{background:#2c3033;color:#fff}
-.btn-dark .tail{background:#15BCDF}
-
-/* ---------- Etiquetas de sección ---------- */
-.eyebrow{
-  font-size:12px;font-weight:700;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--accent-border);
-  display:flex;align-items:center;gap:14px;margin-bottom:26px;
-}
-.eyebrow::after{content:"";flex:1;max-width:90px;height:1px;background:var(--accent);opacity:.5}
-.accent{color:#15BCDF}
-.indent{display:block;padding-left:var(--step-sm)}
-
-/* ============================================================
-   SECCIÓN 1 · HERO
-   ============================================================ */
-.hero{
-  position:relative;
-  min-height:100svh;
-  background:#F2F1F0;
-  overflow:hidden;
-}
-/* Video de fondo · sin recorte (contain, alto automático) */
-#heroVideo{
-  position:absolute;
-  top:0;right:-20%;width:99%;height:auto;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:0;
-}
-/* Velo sobre el 70% izquierdo · solo escritorio */
-.hero-scrim{
-  position:absolute;top:0;left:0;width:70%;height:100%;
-  z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,#F2F1F0 0%,#F2F1F0 55%,rgba(242,241,240,.85) 78%,rgba(242,241,240,0) 100%);
-}
-
-/* ---------- Navbar ---------- */
-.nav{
-  position:relative;z-index:5;
-  display:flex;flex-wrap:wrap;align-items:center;
-  gap:clamp(20px,5vw,56px);
-  padding:clamp(20px,3vw,38px) clamp(20px,4vw,48px) 0;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:38px;height:38px;border-radius:50%;background:#111;
-  display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;
-}
-.brand-mark img{width:38px;height:38px;object-fit:contain}
-.brand-word{
-  font-size:clamp(16px,3.4vw,23px);font-weight:700;color:#111;
-  letter-spacing:.045em;line-height:1;text-transform:uppercase;white-space:nowrap;
-}
-.nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0}
-.nav-links a{
-  font-weight:700;font-size:clamp(12px,2.4vw,15px);
-  letter-spacing:.06em;color:#3a3a3a;white-space:nowrap;
-  text-transform:uppercase;
-}
-.nav-contact{
-  margin-left:auto;
-  display:inline-flex;align-items:center;gap:12px;
-  background:transparent;border:none;
-  color:#fff;font-family:inherit;font-weight:700;
-  text-transform:uppercase;letter-spacing:.14em;font-size:13px;
-  padding:14px 26px;cursor:pointer;white-space:nowrap;
-  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  transition:background .18s ease;
-  text-shadow:0 1px 12px rgba(0,0,0,.4);
-}
-.nav-contact:hover{background:rgba(255,255,255,.14);color:#fff}
-.burger{
-  display:none;background:none;border:0;padding:8px;cursor:pointer;
-  flex-direction:column;gap:5px;margin-left:auto;
-}
-.burger span{display:block;width:22px;height:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.45)}
-.mobile-menu{
-  display:none;flex-direction:column;gap:18px;
-  padding:22px clamp(20px,4vw,48px) 4px;position:relative;z-index:6;
-}
-.mobile-menu a{color:#1a1c1e;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
-.mobile-menu.open{display:flex}
-
-/* ---------- Titular en escalera ---------- */
-.hero h1{
-  position:relative;z-index:4;
-  padding:min(clamp(40px,9vw,120px),9vh) 20px min(clamp(24px,4vw,44px),5vh) clamp(20px,9vw,118px);
-  font-size:min(clamp(34px,7.6vw,80px),9.2vh);
-}
-.hero h1 span{display:block}
-.hero h1 .s{padding-left:min(238px,28vw)}
-
-.hero-cta{
-  position:relative;z-index:4;
-  padding:0 20px min(clamp(36px,6vw,80px),7vh) calc(clamp(20px,9vw,118px) + min(238px,28vw));
-}
-.hero-note{
-  margin-top:18px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gray);line-height:1.8;
-}
-.hero-note b{color:var(--ink);font-weight:700}
-
-/* ============================================================
-   Barra de cifras
-   ============================================================ */
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--bg-3);
-}
-.stat{padding:26px var(--pad-x) 28px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat:not(:first-child){padding-left:clamp(16px,3vw,34px)}
-.stat b{
-  display:block;font-size:clamp(26px,4vw,44px);font-weight:700;color:var(--ink);
-  line-height:.98;letter-spacing:.01em;
-}
-.stat b em{font-style:normal;color:#15BCDF}
-.stat span{
-  display:block;margin-top:10px;font-size:10.5px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--gray);line-height:1.5;
-}
-
-/* ============================================================
-   SECCIÓN 2 · QUIÉNES SOMOS
-   ============================================================ */
-.about{
-  display:flex;flex-wrap:wrap;align-items:center;gap:40px;
-  background:linear-gradient(180deg,#F2F1F0 0%,#EFEEED 18%,#EAE9E8 100%);
-  padding:clamp(60px,10vw,140px) 0 clamp(30px,5vw,70px) clamp(20px,9vw,118px);
-}
-.about-col{flex:1 1 420px;min-width:300px}
-.about h2{font-size:clamp(34px,6.5vw,72px)}
-.about h2 span{display:block}
-.about h2 .s{padding-left:min(160px,18vw)}
-.about p.lead{
-  max-width:520px;margin:32px 0 0 min(160px,18vw);
-  font-size:clamp(14px,1.6vw,17px);line-height:1.7;color:#6b6f72;
-}
-.about p.lead + p.lead{margin-top:18px}
-.about .btn{margin:36px 0 0 min(160px,18vw)}
-.about-media{flex:1 1 360px;min-width:280px;display:flex;justify-content:flex-end;position:relative}
-.about-media video{width:100%;max-width:644px;height:auto}
-.about-media .tint{
-  position:absolute;top:0;right:0;width:100%;max-width:644px;height:100%;
-  background:#15BCDF;mix-blend-mode:hue;pointer-events:none;z-index:1;
-}
-
-/* ============================================================
-   Secciones genéricas
-   ============================================================ */
-.sec{padding:clamp(64px,9vw,128px) var(--pad-x)}
-.sec--alt{background:var(--bg-2)}
-.sec--soft{background:linear-gradient(180deg,#F2F1F0 0%,#EAE9E8 100%)}
-.sec--dark{background:var(--dark);color:#a9b0b4}
-.sec--dark h2,.sec--dark h3,.sec--dark h4{color:#fff}
-.sec--dark .eyebrow{color:#15BCDF}
-.sec-head{max-width:1240px;margin:0 auto}
-.sec-head h2{font-size:clamp(30px,5.2vw,58px)}
-.sec-head h2 span{display:block}
-.sec-head .sub{
-  max-width:620px;margin-top:26px;margin-left:var(--step-sm);
-  font-size:clamp(14px,1.6vw,16.5px);line-height:1.75;
-}
-.wrap{max-width:1240px;margin:0 auto}
-.mt{margin-top:clamp(38px,5vw,68px)}
-
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.cell{background:#F2F1F0;padding:clamp(24px,3vw,38px)}
-.sec:not(.sec--alt) .cell{background:var(--bg-3)}
-.cell .num{
-  font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--accent-border);
-  display:block;margin-bottom:16px;
-}
-.cell h3{font-size:clamp(16px,2vw,21px);margin-bottom:12px}
-.cell p{font-size:14px;line-height:1.7}
-
-/* Servicios */
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.svc-item{
-  background:var(--bg-3);border:1px solid var(--line);
-  padding:26px 22px 24px;position:relative;
-  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-  transition:transform .2s ease, border-color .2s ease;
-}
-.sec--alt .svc-item{background:#F2F1F0}
-.sec--soft .svc-item{background:#F4F3F2}
-.svc-item:hover{transform:translateY(-3px);border-color:#15BCDF}
-.svc-item .ico{color:var(--accent-border);margin-bottom:18px;display:block}
-.svc-item h3{font-size:14.5px;letter-spacing:.06em;line-height:1.25}
-
-/* Servicios especializados */
-.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
-.spec-card{background:var(--bg-3);border:1px solid var(--line);overflow:hidden}
-.sec--alt .spec-card{background:#F2F1F0}
-.spec-card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dcdad9}
-.spec-card .ph img{width:100%;height:100%;object-fit:cover}
-.spec-card .txt{padding:26px 24px 30px}
-.spec-card h3{font-size:clamp(16px,2vw,20px);margin-bottom:14px}
-.spec-card p{font-size:14px;line-height:1.7}
-
-/* Personal */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
-.ticks{list-style:none;margin:0;padding:0}
-.ticks li{
-  display:flex;gap:16px;align-items:flex-start;
-  padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);
-  font-size:14.5px;line-height:1.6;
-}
-.ticks li::before{
-  content:"";flex:none;width:8px;height:8px;margin-top:6px;background:#15BCDF;
-  clip-path:polygon(0 0,100% 0,100% 100%);
-}
-.specs{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.specs li{
-  display:flex;justify-content:space-between;gap:20px;
-  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13.5px;
-}
-.specs li b{
-  font-weight:700;letter-spacing:.14em;font-size:10.5px;text-transform:uppercase;
-  color:#15BCDF;flex:none;padding-top:3px;
-}
-.specs li span{text-align:right;color:#e6eaec}
-.sub-label{font-size:11px;letter-spacing:.2em;color:#15BCDF;margin-bottom:8px;text-transform:uppercase;font-weight:700}
-
-/* Uniformes */
-.unis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
-.uni{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:26px 22px 28px;text-align:center}
-.uni .figs{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:260px;margin-bottom:22px}
-.uni .figs img{height:100%;width:auto;max-width:48%;object-fit:contain}
-.uni h3{font-size:16px;letter-spacing:.1em;margin-bottom:12px}
-.uni p{font-size:13.5px;line-height:1.7}
-
-/* Equipo y tecnología */
-.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
-.tech .cell h3{font-size:15px;letter-spacing:.05em}
-.tech .cell p{font-size:13.5px}
-
-/* Unidades */
-.fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center}
-.fleet div{
-  background:var(--bg-3);border:1px solid var(--line);padding:18px;
-  display:flex;align-items:center;justify-content:center;min-height:130px;
-}
-.fleet img{max-height:96px;width:auto;object-fit:contain}
-
-/* Autorizaciones */
-.perms{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.12)}
-.perm{background:var(--dark);padding:24px clamp(20px,2.4vw,32px)}
-.perm h3{font-size:14.5px;letter-spacing:.06em;margin-bottom:10px}
-.perm code{
-  font-family:inherit;font-size:13px;color:#15BCDF;
-  letter-spacing:.04em;display:block;margin-bottom:6px;
-}
-.perm p{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7e878c}
-.modality{
-  margin-top:26px;border:1px solid #0fa3c2;padding:20px 24px;
-  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#15BCDF;line-height:1.8;
-}
-
-/* Cobertura */
-.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
-.cover .map img{width:100%;max-width:560px;margin:0 auto;filter:contrast(1.05)}
-.states{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
-.states div{
-  background:var(--bg-3);padding:16px 18px;font-size:13.5px;
-  letter-spacing:.05em;text-transform:uppercase;color:var(--ink);font-weight:700;
-  display:flex;align-items:center;gap:12px;
-}
-.states div::before{content:"";width:6px;height:6px;background:#15BCDF;flex:none}
-
-/* Clientes */
-.logos{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line)}
-.logos div{
-  background:#F2F1F0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:22px;
-}
-.logos img{
-  max-height:100%;max-width:100%;width:auto;object-fit:contain;
-  filter:grayscale(1);opacity:.62;transition:filter .25s ease,opacity .25s ease;
-}
-.logos div:hover img{filter:none;opacity:1}
-
-/* Contacto */
-.contact{background:var(--dark);color:#a9b0b4;padding:clamp(64px,9vw,128px) var(--pad-x)}
-.contact h2{font-size:clamp(30px,5.2vw,58px)}
-.contact h2 span{display:block}
-.contact .eyebrow{color:#15BCDF}
-.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:clamp(38px,5vw,64px)}
-.cbox{background:var(--dark);padding:28px clamp(18px,2vw,28px)}
-.cbox h4{font-size:10.5px;letter-spacing:.2em;color:#15BCDF;margin-bottom:16px}
-.cbox p,.cbox a{font-size:14px;line-height:1.85;color:#e6eaec;display:block;word-break:break-word}
-.cbox a:hover{color:#15BCDF}
-.contact-cta{margin-top:clamp(34px,4vw,52px);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.foot{
-  background:#111315;color:#6b7477;padding:26px var(--pad-x);
-  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-}
-.foot a{color:#6b7477}
-.foot a:hover{color:#15BCDF}
-
-/* ---------- Botón flotante de WhatsApp ---------- */
-.wa-float{
-  position:fixed;right:clamp(16px,2.4vw,30px);bottom:clamp(16px,2.4vw,30px);
-  z-index:60;
-  display:inline-flex;align-items:center;gap:12px;
-  height:58px;padding:0 20px;
-  background:#25D366;color:#0d2b17;
-  font-family:inherit;font-weight:700;text-transform:uppercase;
-  letter-spacing:.14em;font-size:12px;white-space:nowrap;
-  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-  box-shadow:0 0 0 1px rgba(18,140,74,.45), 0 14px 34px -12px rgba(13,80,45,.75);
-  transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
-}
-.wa-float:hover{
-  background:#3ce27c;color:#0d2b17;transform:translateY(-2px);
-  box-shadow:0 0 0 1px rgba(18,140,74,.6), 0 18px 42px -12px rgba(13,80,45,.9);
-}
-.wa-float svg{flex:none;display:block}
-.wa-float .wa-label{display:inline}
-@media (max-width:700px){
-  /* En móvil queda solo el ícono, en cuadrado achaflanado */
-  .wa-float{width:56px;height:56px;padding:0;justify-content:center;gap:0}
-  .wa-float .wa-label{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .wa-float{transition:none}
-  .wa-float:hover{transform:none}
-}
-
-/* Aparición al hacer scroll · visible por defecto, se oculta solo si JS lo activa */
-.rv{opacity:1;transform:none}
-html.reveal-ready .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-html.reveal-ready .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html.reveal-ready .rv{opacity:1;transform:none;transition:none}}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width:1100px){
-  .tech,.svc,.fleet{grid-template-columns:repeat(2,1fr)}
-  .logos{grid-template-columns:repeat(4,1fr)}
-  .spec,.unis,.grid-3{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:repeat(2,1fr)}
-  .cover{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat{border-bottom:1px solid var(--line)}
-  .stat:nth-child(2){border-right:0}
-}
-
-/* Punto de quiebre móvil · 700px */
-@media (max-width:700px){
-  :root{--pad-x:20px;--step-sm:0px}
-  .nav-links,.nav-contact{display:none}
-  .burger{display:flex}
-  .burger span{background:#1a1c1e;box-shadow:none}
-
-  /* El video va arriba, sin recorte, y el texto queda por debajo */
-  #heroVideo{top:0;left:-12%;right:auto;width:119%}
-  .hero-scrim{display:none}
-  .hero h1{
-    /* el titular arranca justo debajo del video (119vw de ancho, 16:9 → 67vw
-       de alto), descontando la altura de la barra de navegación */
-    margin-top:calc(67vw - 34px);
-    padding:0 20px 28px 20px;
-    font-size:clamp(34px,10vw,56px);
-  }
-  .hero h1 .s{padding-left:34px}
-  .hero-cta{padding:0 20px 44px 34px}
-
-  .two,.tech,.svc,.fleet,.perms,.states{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(3,1fr)}
-  .contact-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .stat{border-right:0}
-  .about{padding:clamp(50px,10vw,90px) 0 40px 20px}
-  .uni .figs{height:220px}
-  .sec-head .sub,.about p.lead,.about .btn{margin-left:0}
-}
-</style>
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Enlace Operativo · Seguridad Privada">
+<meta property="og:description" content="Empresa 100% mexicana con más de 10 años de experiencia y permiso federal DGSP/193-16/3178 para todo el territorio nacional.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="broadcast" viewBox="0 0 256 256"><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Zm73.71,7.14a80,80,0,0,1-14.08,22.2,8,8,0,0,1-11.92-10.67,63.95,63.95,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67,80.08,80.08,0,0,1,14.08,84.47ZM69,103.09a64,64,0,0,0,11.26,67.58,8,8,0,0,1-11.92,10.67,79.93,79.93,0,0,1,0-106.67A8,8,0,1,1,80.29,85.34,63.77,63.77,0,0,0,69,103.09ZM248,128a119.58,119.58,0,0,1-34.29,84,8,8,0,1,1-11.42-11.2,103.9,103.9,0,0,0,0-145.56A8,8,0,1,1,213.71,44,119.58,119.58,0,0,1,248,128ZM53.71,200.78A8,8,0,1,1,42.29,212a119.87,119.87,0,0,1,0-168,8,8,0,1,1,11.42,11.2,103.9,103.9,0,0,0,0,145.56Z"/></symbol>
+<symbol id="building-office" viewBox="0 0 256 256"><path d="M248,208H232V96a8,8,0,0,0,0-16H184V48a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16V208H24a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16ZM216,96V208H184V96ZM56,48H168V208H144V160a8,8,0,0,0-8-8H88a8,8,0,0,0-8,8v48H56Zm72,160H96V168h32ZM72,80a8,8,0,0,1,8-8H96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,80Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H128A8,8,0,0,1,120,80ZM72,120a8,8,0,0,1,8-8H96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,120Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H128A8,8,0,0,1,120,120Z"/></symbol>
+<symbol id="buildings" viewBox="0 0 256 256"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="car-profile" viewBox="0 0 256 256"><path d="M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Zm48-24H223a32,32,0,0,0-62,0H95a32,32,0,0,0-62,0H16V128H240Z"/></symbol>
+<symbol id="check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="clock-clockwise" viewBox="0 0 256 256"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm88-24a8,8,0,0,0-8,8V82c-6.35-7.36-12.83-14.45-20.12-21.83a96,96,0,1,0-2,137.7,8,8,0,0,0-11-11.64A80,80,0,1,1,184.54,71.4C192.68,79.64,199.81,87.58,207,96H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,224,56Z"/></symbol>
+<symbol id="device-mobile" viewBox="0 0 256 256"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol>
+<symbol id="envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="factory" viewBox="0 0 256 256"><path d="M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z"/></symbol>
+<symbol id="house-line" viewBox="0 0 256 256"><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol>
+<symbol id="map-pin-line" viewBox="0 0 256 256"><path d="M200,224H150.54A266.56,266.56,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25a88,88,0,0,0-176,0c0,31.4,14.51,64.68,42,96.25A266.56,266.56,0,0,0,105.46,224H56a8,8,0,0,0,0,16H200a8,8,0,0,0,0-16ZM56,104a72,72,0,0,1,144,0c0,57.23-55.47,105-72,118C111.47,209,56,161.23,56,104Zm112,0a40,40,0,1,0-40,40A40,40,0,0,0,168,104Zm-64,0a24,24,0,1,1,24,24A24,24,0,0,1,104,104Z"/></symbol>
+<symbol id="monitor-play" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Zm-3.56-110.66-48-32A8,8,0,0,0,104,88v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,137.05V103l25.58,17Z"/></symbol>
+<symbol id="motorcycle" viewBox="0 0 256 256"><path d="M216,120a41,41,0,0,0-6.6.55l-5.82-15.14A55.64,55.64,0,0,1,216,104a8,8,0,0,0,0-16H196.88L183.47,53.13A8,8,0,0,0,176,48H144a8,8,0,0,0,0,16h26.51l9.23,24H152c-18.5,0-33.5,4.31-43.37,12.46a16,16,0,0,1-16.76,2.07C81.29,97.72,31.13,77.33,26.71,75.6L21,73.36A17.74,17.74,0,0,0,16,72a8,8,0,0,0-2.87,15.46h0c.46.18,47.19,18.3,72.13,29.63a32.15,32.15,0,0,0,33.56-4.29c4.86-4,14.57-8.8,33.19-8.8h18.82a71.74,71.74,0,0,0-24.17,36.59A15.86,15.86,0,0,1,131.32,152H79.2a40,40,0,1,0,0,16h52.12a31.91,31.91,0,0,0,30.74-23.1,56,56,0,0,1,26.59-33.72l5.82,15.13A40,40,0,1,0,216,120ZM40,168H62.62a24,24,0,1,1,0-16H40a8,8,0,0,0,0,16Zm176,16a24,24,0,0,1-15.58-42.23l8.11,21.1a8,8,0,1,0,14.94-5.74L215.35,136l.65,0a24,24,0,0,1,0,48Z"/></symbol>
+<symbol id="security-camera" viewBox="0 0 256 256"><path d="M248,136a8,8,0,0,0-8,8v16H195.31L177,141.66l50.34-50.35a16,16,0,0,0,0-22.62l-56-56a16,16,0,0,0-22.63,0L2.92,158.94A10,10,0,0,0,10,176H49.37l35.32,35.31a16,16,0,0,0,22.62,0L165.66,153,184,171.31A15.86,15.86,0,0,0,195.31,176H240v16a8,8,0,0,0,16,0V144A8,8,0,0,0,248,136ZM160,24l12.69,12.69L49.37,160H24.46ZM96,200,64,168,184,48l32,32Z"/></symbol>
+<symbol id="shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="shopping-bag-open" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V72H40V56Zm0,144H40V88H216V200Zm-40-88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="storefront" viewBox="0 0 256 256"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></symbol>
+<symbol id="user-focus" viewBox="0 0 256 256"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></symbol>
+<symbol id="whatsapp-logo" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+</svg>
 
-<!-- ============================================================
-     SECCIÓN 1 · HERO
-     ============================================================ -->
-<header class="hero" id="inicio">
-  <video id="heroVideo"
-         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260823_050407_500d0339-ab28-41c1-9688-132a74a3b5aa.mp4"
-         autoplay muted loop playsinline preload="auto"></video>
-  <div class="hero-scrim"></div>
-
-  <nav class="nav">
+<header class="top" id="top">
+  <div class="wrap top-in">
     <a class="brand" href="#inicio">
-      <span class="brand-mark"><img src="img/logo.png" alt="Enlace Operativo"></span>
-      <span class="brand-word">Enlace Operativo</span>
+      <img src="img/logo.webp" alt="" width="442" height="480">
+      <span>Enlace Operativo<small>Seguridad Privada</small></span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#empresa">Empresa</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#cobertura">Cobertura</a></li>
-    </ul>
-    <a class="nav-contact" href="#contacto">
-      <svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-        <rect x="0.7" y="0.7" width="15.6" height="11.6"/>
-        <path d="M0.9 1.2 L8.5 7 L16.1 1.2"/>
-      </svg>
-      Contáctanos
-    </a>
-    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="mobile-menu" id="mmenu">
-    <a href="#empresa">Empresa</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#personal">Personal</a>
-    <a href="#autorizaciones">Autorizaciones</a>
-    <a href="#cobertura">Cobertura</a>
-    <a href="#contacto">Contáctanos</a>
-  </div>
-
-  <h1>
-    <span>Seguridad</span>
-    <span>Privada</span>
-    <span>Que</span>
-    <span class="s">Protege</span>
-    <span class="s">Lo Que</span>
-    <span class="s accent">Más Valoras</span>
-  </h1>
-
-  <div class="hero-cta">
-    <a class="btn" href="https://wa.me/525544495379?text=Hola%2C%20me%20interesa%20solicitar%20una%20propuesta%20de%20seguridad%20privada." target="_blank" rel="noopener">Solicitar propuesta <span class="tail"></span></a>
-    <p class="hero-note">
-      Empresa 100% mexicana · <b>Más de 10 años</b> de experiencia<br>
-      Permiso federal <b>DGSP/193-16/3178</b> · Todo el territorio nacional
-    </p>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#cobertura">Cobertura</a>
+    </nav>
+    <a class="top-tel" href="tel:+525511062161">55 1106 2161</a>
+    <a class="btn btn-s btn-azul top-cta" href="#contacto">Contáctanos</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
   </div>
 </header>
+<nav class="mmenu" id="mmenu" aria-label="Menú móvil" hidden>
+  <a href="#empresa">Empresa</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#personal">Personal</a>
+  <a href="#autorizaciones">Autorizaciones</a>
+  <a href="#cobertura">Cobertura</a>
+  <a href="#contacto">Contáctanos</a>
+</nav>
 
-<!-- Barra de cifras -->
-<section class="stats">
-  <div class="stat"><b><em>+</em>10</b><span>Años de experiencia</span></div>
-  <div class="stat"><b>12</b><span>Estados con cobertura</span></div>
-  <div class="stat"><b>9</b><span>Autorizaciones vigentes</span></div>
-  <div class="stat"><b>24<em>/</em>7</b><span>Operación y supervisión</span></div>
-</section>
+<main id="contenido">
 
-<!-- ============================================================
-     SECCIÓN 2 · QUIÉNES SOMOS
-     ============================================================ -->
-<section class="about" id="empresa">
-  <div class="about-col">
-    <p class="eyebrow">01 · Quiénes somos</p>
-    <h2>
-      <span>Quiénes</span>
-      <span class="s accent">Somos</span>
-    </h2>
-    <p class="lead">
-      Enlace Operativo de Seguridad Privada, E.O.S.P., S.A. de C.V. es una empresa 100% mexicana
-      con experiencia operando, administrando y dirigiendo empresas de seguridad privada en
-      México. Eso nos permite ofrecer servicios profesionales que cumplen con todas las
-      normativas vigentes, para tranquilidad de nuestros clientes.
-    </p>
-    <p class="lead">
-      Desarrollamos procesos que garantizan nuestra propuesta técnica como la mejor, basada en
-      nuestro conocimiento en la materia y en nuestras certificaciones.
-    </p>
-    <a class="btn" href="#servicios">Conocer más <span class="tail"></span></a>
-  </div>
-  <div class="about-media">
-    <video id="aboutVideo"
-           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260823_063501_2e2c8971-de1e-473a-8611-a0c9ae7ee186.mp4"
-           autoplay muted loop playsinline preload="auto"></video>
-    <span class="tint"></span>
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+  <div class="hero-ph"><img src="img/portada.webp" alt="Guardia de seguridad de espaldas vigilando el pasillo de un edificio corporativo" width="1800" height="1200" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <h1>Seguridad privada que protege <span>lo que más valoras</span></h1>
+    <p>Empresa 100% mexicana con más de 10 años de experiencia. Permiso federal <span class="nb">DGSP/193-16/3178</span> para todo el territorio nacional.</p>
+    <a class="btn btn-white" href="https://wa.me/525544495379?text=Hola%2C%20me%20interesa%20solicitar%20una%20propuesta%20de%20seguridad%20privada." target="_blank" rel="noopener">Solicitar propuesta <svg class="i"><use href="#arrow-right"/></svg></a>
   </div>
 </section>
 
-<!-- ============================================================
-     3 · PILARES
-     ============================================================ -->
-<section class="sec sec--alt">
+<!-- CIFRAS -->
+<section class="stats" aria-label="Enlace Operativo en cifras">
+  <dl class="wrap">
+    <div><dt>Años de experiencia</dt><dd>+10</dd></div>
+    <div><dt>Estados con cobertura</dt><dd>12</dd></div>
+    <div><dt>Autorizaciones vigentes</dt><dd>9</dd></div>
+    <div><dt>Operación y supervisión</dt><dd>24/7</dd></div>
+  </dl>
+</section>
+
+
+<!-- VÍNCULO COMERCIAL -->
+<section class="sec clients">
+  <div class="wrap row">
+    <p class="tag" data-r>Vínculo comercial</p>
+    <div class="body">
+<h2 data-r>Clientes que confían en nosotros</h2><p class="intro" data-r>Relaciones comerciales basadas en la confianza y el compromiso, con soluciones personalizadas respaldadas por nuestra experiencia en el sector.</p>
+    </div>
+  </div>
+  <div class="wrap"><ul class="logos" data-r>
+      <li><img src="img/clientes/tv-azteca.webp" alt="TV Azteca" width="391" height="300" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/grupo-salinas.webp" alt="Grupo Salinas" width="420" height="219" loading="lazy"></li>
+      <li><img src="img/clientes/chedraui.webp" alt="Chedraui" width="177" height="109" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/fresko.webp" alt="Fresko La Comer" width="420" height="101" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/uam.webp" alt="Universidad Autónoma Metropolitana" width="420" height="253" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/ampm.webp" alt="Grupo AMPM" width="420" height="130" loading="lazy"></li>
+      <li><img src="img/clientes/stiva.webp" alt="Stiva" width="197" height="99" loading="lazy"></li>
+      <li><img src="img/clientes/puerto-madero.webp" alt="Puerto Madero" width="420" height="290" loading="lazy"></li>
+      <li><img src="img/clientes/cambalache.webp" alt="Cambalache" width="300" height="300" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/las-alcobas.webp" alt="Las Alcobas" width="196" height="30" loading="lazy"></li>
+      <li class="w"><img src="img/clientes/polarea.webp" alt="Polárea Nuevo Polanco" width="420" height="136" loading="lazy"></li>
+      <li class="n"><img src="img/clientes/citadina.webp" alt="Citadina" width="82" height="75" loading="lazy"></li>
+      <li class="n"><img src="img/clientes/marilys.webp" alt="Marilys Banquetes" width="109" height="42" loading="lazy"></li>
+      <li class="n"><img src="img/clientes/ipanti.webp" alt="Escuela Ipanti" width="107" height="44" loading="lazy"></li>
+    </ul></div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section class="sec mist about" id="empresa">
+  <div class="wrap row">
+    <div class="about-l">
+      <h2 class="tag" data-r>Quiénes somos</h2>
+      <div class="about-vid" data-r><video src="video/empresa.mp4" poster="video/empresa.webp" muted loop playsinline preload="none" width="840" height="690" aria-hidden="true" tabindex="-1"></video></div>
+    </div>
+    <div class="body">
+      <p class="lead" data-r>Enlace Operativo de Seguridad Privada, E.O.S.P., S.A. de C.V. es una empresa 100% mexicana con experiencia operando, administrando y dirigiendo empresas de seguridad privada en México. Eso nos permite ofrecer servicios profesionales que cumplen con todas las normativas vigentes, para tranquilidad de nuestros clientes.</p>
+      <p class="intro" data-r>Desarrollamos procesos que garantizan nuestra propuesta técnica como la mejor, basada en nuestro conocimiento en la materia y en nuestras certificaciones.</p>
+      <a class="btn btn-azul" href="#servicios" data-r>Conocer más <svg class="i"><use href="#arrow-right"/></svg></a>
+      <dl class="trio">
+        <div data-r><dt>Eficiencia</dt><dd>Construimos un futuro más eficiente, adaptable y seguro para nuestros clientes.</dd></div>
+        <div data-r><dt>Confianza</dt><dd>Confía en nosotros para proteger lo que más valoras, con profesionalismo y dedicación.</dd></div>
+        <div data-r><dt>Garantía</dt><dd>Procesos y certificaciones que respaldan cada propuesta técnica que presentamos.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- NUESTRA EMPRESA -->
+<section class="company">
+  <figure class="band"><img src="img/equipo-tienda.webp" alt="Tres guardias de Enlace Operativo con traje negro y corbata roja dentro de una tienda" width="1640" height="924" loading="lazy"></figure>
   <div class="wrap">
-    <div class="grid-3 rv">
-      <div class="cell">
-        <span class="num">01</span>
-        <h3>Eficiencia</h3>
-        <p>Construimos un futuro más eficiente, adaptable y seguro para nuestros clientes.</p>
-      </div>
-      <div class="cell">
-        <span class="num">02</span>
-        <h3>Confianza</h3>
-        <p>Confía en nosotros para proteger lo que más valoras, con profesionalismo y dedicación.</p>
-      </div>
-      <div class="cell">
-        <span class="num">03</span>
-        <h3>Garantía</h3>
-        <p>Procesos y certificaciones que respaldan cada propuesta técnica que presentamos.</p>
-      </div>
+    <div class="company-h" data-r><p class="tag">Nuestra empresa</p><h2>Experiencia, compromiso y personalización</h2></div>
+    <div class="company-l">
+      <div data-r><p class="k">Experiencia</p><h3>+10 años en el sector</h3><p>Más de 10 años en el servicio de seguridad privada, con la autorización <span class="nb">DGSP/193-16/3178</span> expedida por la Comisión Nacional de Seguridad.</p></div>
+      <div data-r><p class="k">Compromiso</p><h3>Bienestar y patrimonio</h3><p>Comprometidos con la protección del bienestar físico y patrimonial de nuestros clientes, con un alto nivel de selección, capacitación y supervisión del personal.</p></div>
+      <div data-r><p class="k">Personalización</p><h3>Seguridad a la medida</h3><p>Realizamos los estudios adecuados de resguardo y control para entregar la estructura que demanda cada cliente, con seguridad a la medida.</p></div>
     </div>
+  </div>
+</section>
 
-    <div class="sec-head mt rv">
-      <p class="eyebrow">02 · Nuestra empresa</p>
-      <h2>
-        <span>Experiencia, compromiso</span>
-        <span class="indent accent">y personalización</span>
-      </h2>
+<!-- SERVICIOS -->
+<section class="sec services line" id="servicios">
+  <div class="wrap row">
+    <p class="tag" data-r>Servicios</p>
+    <div class="body">
+<h2 data-r>Soluciones para cada tipo de instalación</h2><p class="intro" data-r>Cubrimos instalaciones de cualquier giro con estructuras de seguridad diseñadas a la medida de cada operación, del control de accesos a la protección de personas.</p><ul class="svc">
+      <li data-r><svg class="i"><use href="#building-office"/></svg>Oficinas</li>
+      <li data-r><svg class="i"><use href="#buildings"/></svg>Corporativos</li>
+      <li data-r><svg class="i"><use href="#shopping-bag-open"/></svg>Centros comerciales</li>
+      <li data-r><svg class="i"><use href="#factory"/></svg>Industrias</li>
+      <li data-r><svg class="i"><use href="#house-line"/></svg>Zona habitacional</li>
+      <li data-r><svg class="i"><use href="#storefront"/></svg>Tiendas departamentales</li>
+      <li data-r><svg class="i"><use href="#shield-check"/></svg>Escoltas</li>
+      <li data-r><svg class="i"><use href="#user-focus"/></svg>Protección de personal</li>
+    </ul>
     </div>
+  </div>
+</section>
 
-    <div class="grid-3 mt rv">
-      <div class="cell">
-        <span class="num">01 · Experiencia</span>
-        <h3>+10 años en el sector</h3>
-        <p>Más de 10 años en el servicio de seguridad privada, con la autorización
-           DGSP/193-16/3178 expedida por la Comisión Nacional de Seguridad.</p>
-      </div>
-      <div class="cell">
-        <span class="num">02 · Compromiso</span>
-        <h3>Bienestar y patrimonio</h3>
-        <p>Comprometidos con la protección del bienestar físico y patrimonial de nuestros
-           clientes, con un alto nivel de selección, capacitación y supervisión del personal.</p>
-      </div>
-      <div class="cell">
-        <span class="num">03 · Personalización</span>
-        <h3>Seguridad a la medida</h3>
-        <p>Realizamos los estudios adecuados de resguardo y control para entregar la estructura
-           que demanda cada cliente, con seguridad a la medida.</p>
+<!-- SERVICIOS ESPECIALIZADOS -->
+<section class="spec">
+  <div class="wrap">
+    <div class="spec-h" data-r><p class="tag">Servicios especializados</p><h2>Protección diseñada para cada entorno</h2></div>
+    <div class="spec-in">
+      <article data-r><div class="ph"><img src="img/corporativo.webp" alt="Vigilancia en instalación corporativa" width="1128" height="752" loading="lazy"></div><h3>Empresas líderes</h3><p>Soluciones a la medida para salvaguardar instalaciones, oficinas y activos industriales con tecnología de vanguardia.</p></article>
+      <article data-r><div class="ph"><img src="img/centro-comercial.webp" alt="Guardia en centro comercial" width="902" height="1600" loading="lazy"></div><h3>Centros comerciales</h3><p>Protección especializada para establecimientos comerciales, garantizando el control de accesos y la tranquilidad de sus clientes.</p></article>
+      <article data-r><div class="ph"><img src="img/residencial.webp" alt="Control de acceso en zona residencial" width="902" height="1600" loading="lazy"></div><h3>Residencial de élite</h3><p>Guardias altamente entrenados para comunidades exclusivas y fraccionamientos privados, con vigilancia las 24 horas.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL -->
+<section class="sec mist people" id="personal">
+  <div class="wrap row">
+    <p class="tag" data-r>Personal calificado</p>
+    <div class="body">
+<h2 data-r>Capacitación permanente</h2><p class="intro" data-r>Mantenemos capacitación constante en todo nuestro personal. Todo el equipo cuenta con uniforme y equipo necesarios para garantizar un servicio de excelencia.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="people-ph" data-r><img src="img/equipo-comercio.webp" alt="Cuatro guardias de Enlace Operativo en el acceso de una tienda de autoservicio" width="1280" height="721" loading="lazy"></figure>
+    <div class="people-in">
+      <div class="train"><h3 data-r>Programa de capacitación</h3><ul data-r>
+        <li><svg class="i"><use href="#check"/></svg>Derechos humanos y trato digno</li>
+        <li><svg class="i"><use href="#check"/></svg>Reglamento para el personal de seguridad</li>
+        <li><svg class="i"><use href="#check"/></svg>Técnicas de defensa, preparación física y táctica</li>
+        <li><svg class="i"><use href="#check"/></svg>Curso básico de Protección Civil</li>
+        <li><svg class="i"><use href="#check"/></svg>Conocimiento del equipamiento y herramientas de trabajo</li>
+        <li><svg class="i"><use href="#check"/></svg>Procedimientos y protocolos de seguridad</li>
+      </ul></div>
+      <div class="perfil" data-r>
+        <h3>Perfil del elemento</h3>
+        <dl>
+          <div><dt>Puesto</dt><dd>Guardia de Seguridad</dd></div>
+          <div><dt>Rama</dt><dd>Servicio</dd></div>
+          <div><dt>Horario</dt><dd>12 x 12</dd></div>
+          <div><dt>Sexo</dt><dd>Indistinto</dd></div>
+          <div><dt>Edad</dt><dd>De 30 a 45 años</dd></div>
+          <div><dt>Estatura</dt><dd>Mín. 1.70 m masculino<br>1.60 m femenino</dd></div>
+          <div><dt>Escolaridad</dt><dd>Mínima nivel preparatoria</dd></div>
+          <div><dt>Experiencia</dt><dd>Mínima de seis meses en vigilancia (deseable)</dd></div>
+          <div><dt>Actitudes</dt><dd>Buena presentación, iniciativa, trato amable, disponibilidad de horario, tolerancia a la frustración</dd></div>
+        </dl>
+        <p><b>Objetivo del puesto.</b> Cumplir las políticas, consignas y procedimientos de seguridad patrimonial, reportando y canalizando de forma oportuna y efectiva los incidentes del servicio asignado; resguardar los bienes materiales y la integridad del personal mediante bitácoras, rondines y cumplimiento de consignas.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     4 · SERVICIOS
-     ============================================================ -->
-<section class="sec sec--soft" id="servicios">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">03 · Servicios</p>
-      <h2>
-        <span>Soluciones para cada</span>
-        <span class="indent accent">tipo de instalación</span>
-      </h2>
-      <p class="sub">
-        Cubrimos instalaciones de cualquier giro con estructuras de seguridad diseñadas a la
-        medida de cada operación, del control de accesos a la protección de personas.
-      </p>
-    </div>
-
-    <div class="svc mt rv">
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="12" height="20"/><path d="M15 8h6v14H3"/><path d="M6 6h3M6 10h3M6 14h3M18 12h1M18 16h1"/></svg>
-        <h3>Oficinas</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 22V6l8-4 8 4v16"/><path d="M9 22v-6h6v6"/><path d="M8 10h2M14 10h2"/></svg>
-        <h3>Corporativos</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18l-1 13H4L3 9z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
-        <h3>Centros comerciales</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 21V10l7 4V10l7 4V6l6 3v12z"/><path d="M2 21h20"/></svg>
-        <h3>Industrias</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg>
-        <h3>Zona habitacional</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v14H3z"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12h6"/></svg>
-        <h3>Tiendas departamentales</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 4 5v7c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>Escoltas</h3>
-      </div>
-      <div class="svc-item">
-        <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-        <h3>Protección de personal</h3>
-      </div>
+<!-- UNIFORMES -->
+<section class="sec unis">
+  <div class="wrap row">
+    <p class="tag" data-r>Uniformes</p>
+    <div class="body">
+<h2 data-r>Imagen uniforme en cada servicio</h2>
     </div>
   </div>
-</section>
-
-<!-- ============================================================
-     5 · SERVICIOS ESPECIALIZADOS
-     ============================================================ -->
-<section class="sec sec--alt">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">04 · Servicios especializados</p>
-      <h2>
-        <span>Protección diseñada</span>
-        <span class="indent accent">para cada entorno</span>
-      </h2>
-    </div>
-
-    <div class="spec mt rv">
-      <article class="spec-card">
-        <div class="ph"><img src="img/centro-comercial.jpg" alt="Guardia en centro comercial"></div>
-        <div class="txt">
-          <h3>Centros comerciales</h3>
-          <p>Protección especializada para establecimientos comerciales, garantizando el control
-             de accesos y la tranquilidad de sus clientes.</p>
-        </div>
+    <div class="unis-in">
+      <article data-r>
+        <div class="figs"><img src="img/uni-elite-h.webp" alt="Uniforme élite masculino" width="306" height="878" loading="lazy"><img src="img/uni-elite-m.webp" alt="Uniforme élite femenino" width="280" height="874" loading="lazy"></div>
+        <h3>Élite, traje</h3>
+        <p>Saco y chaleco con distintivos, camisa blanca, pantalón negro, corbata roja, zapatos negros y credencial de empleado.</p>
       </article>
-      <article class="spec-card">
-        <div class="ph"><img src="img/residencial.jpg" alt="Control de acceso en zona residencial"></div>
-        <div class="txt">
-          <h3>Residencial de élite</h3>
-          <p>Guardias altamente entrenados para comunidades exclusivas y fraccionamientos
-             privados, con vigilancia las 24 horas.</p>
-        </div>
-      </article>
-      <article class="spec-card">
-        <div class="ph"><img src="img/corporativo.jpg" alt="Vigilancia en instalación corporativa"></div>
-        <div class="txt">
-          <h3>Empresas líderes</h3>
-          <p>Soluciones a la medida para salvaguardar instalaciones, oficinas y activos
-             industriales con tecnología de vanguardia.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     6 · PERSONAL CALIFICADO · PERFIL · UNIFORMES
-     ============================================================ -->
-<section class="sec sec--dark" id="personal">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">05 · Personal calificado</p>
-      <h2>
-        <span>Capacitación</span>
-        <span class="indent accent">permanente</span>
-      </h2>
-      <p class="sub">
-        Mantenemos capacitación constante en todo nuestro personal. Todo el equipo cuenta con
-        uniforme y equipo necesarios para garantizar un servicio de excelencia.
-      </p>
-    </div>
-
-    <div class="two mt rv">
-      <div>
-        <p class="sub-label">Programa de capacitación</p>
-        <ul class="ticks">
-          <li>Derechos humanos y trato digno</li>
-          <li>Reglamento para el personal de seguridad</li>
-          <li>Técnicas de defensa · preparación física y táctica</li>
-          <li>Curso básico de Protección Civil</li>
-          <li>Conocimiento del equipamiento y herramientas de trabajo</li>
-          <li>Procedimientos y protocolos de seguridad</li>
-        </ul>
-      </div>
-      <div>
-        <p class="sub-label">06 · Perfil del elemento</p>
-        <ul class="specs">
-          <li><b>Puesto</b><span>Guardia de Seguridad</span></li>
-          <li><b>Rama</b><span>Servicio</span></li>
-          <li><b>Horario</b><span>12 x 12</span></li>
-          <li><b>Sexo</b><span>Indistinto</span></li>
-          <li><b>Edad</b><span>De 30 a 45 años</span></li>
-          <li><b>Estatura</b><span>Mín. 1.70 m masculino · 1.60 m femenino</span></li>
-          <li><b>Escolaridad</b><span>Mínima nivel preparatoria</span></li>
-          <li><b>Experiencia</b><span>Mínima de seis meses en vigilancia (deseable)</span></li>
-          <li><b>Actitudes</b><span>Buena presentación · iniciativa · trato amable ·
-              disponibilidad de horario · tolerancia a la frustración</span></li>
-        </ul>
-        <p style="margin-top:22px;font-size:13.5px;line-height:1.75;color:#8f989c">
-          <b style="color:#e6eaec;font-weight:700">Objetivo del puesto.</b>
-          Cumplir las políticas, consignas y procedimientos de seguridad patrimonial, reportando
-          y canalizando de forma oportuna y efectiva los incidentes del servicio asignado;
-          resguardar los bienes materiales y la integridad del personal mediante bitácoras,
-          rondines y cumplimiento de consignas.
-        </p>
-      </div>
-    </div>
-
-    <div class="sec-head rv" style="margin-top:clamp(56px,7vw,96px)">
-      <p class="eyebrow">07 · Uniformes</p>
-      <h2>
-        <span>Imagen uniforme</span>
-        <span class="indent accent">en cada servicio</span>
-      </h2>
-    </div>
-
-    <div class="unis mt rv">
-      <div class="uni">
-        <div class="figs">
-          <img src="img/uni-elite-h.png" alt="Uniforme élite masculino">
-          <img src="img/uni-elite-m.png" alt="Uniforme élite femenino">
-        </div>
-        <h3>Élite · traje</h3>
-        <p>Saco y chaleco con distintivos, camisa blanca, pantalón negro, corbata roja, zapatos
-           negros y credencial de empleado.</p>
-      </div>
-      <div class="uni">
-        <div class="figs">
-          <img src="img/uni-pietierra-m.png" alt="Uniforme pie tierra">
-        </div>
+      <article data-r>
+        <div class="figs figs-p"><img src="img/uni-pietierra-m.webp" alt="Uniforme pie tierra" width="418" height="944" loading="lazy"></div>
         <h3>Pie tierra</h3>
-        <p>Pantalón y camisola manga corta con distintivos, chamarra, quepí, zapatos negros y
-           credencial de empleado.</p>
-      </div>
-      <div class="uni">
-        <div class="figs">
-          <img src="img/uni-comando-h.png" alt="Uniforme comando masculino">
-          <img src="img/uni-comando-m.png" alt="Uniforme comando femenino">
-        </div>
+        <p>Pantalón y camisola manga corta con distintivos, chamarra, quepí, zapatos negros y credencial de empleado.</p>
+      </article>
+      <article data-r>
+        <div class="figs figs-c"><img src="img/uni-comando-h.webp" alt="Uniforme comando masculino" width="259" height="735" loading="lazy"><img src="img/uni-comando-m.webp" alt="Uniforme comando femenino" width="244" height="702" loading="lazy"></div>
         <h3>Comando</h3>
-        <p>Pantalón de comando, playera manga corta blanca, chamarra y gorra con distintivos,
-           botas negras y credencial de empleado.</p>
+        <p>Pantalón de comando, playera manga corta blanca, chamarra y gorra con distintivos, botas negras y credencial de empleado.</p>
+      </article>
+    
+  </div>
+</section>
+
+<!-- EQUIPO Y TECNOLOGÍA -->
+<section class="sec line tech">
+  <div class="wrap row">
+    <div class="tech-l">
+      <p class="tag" data-r>Equipo y tecnología</p>
+      <div class="tech-vid" data-r><video src="video/tecnologia.mp4" poster="video/tecnologia.webp" muted loop playsinline preload="none" width="960" height="960" aria-hidden="true" tabindex="-1"></video></div>
+    </div>
+    <div class="body">
+      <h2 data-r>Estructuras de seguridad personalizadas</h2>
+      <p class="intro" data-r>Adecuamos cada proyecto a sus necesidades específicas, por lo cual contamos con el equipamiento de comunicación, tecnología y movilidad que se requiera.</p>
+      <div class="kit">
+        <div data-r><svg class="i"><use href="#broadcast"/></svg><h3>Radios de frecuencia</h3><p>Comunicación inmediata entre elementos y central.</p></div>
+        <div data-r><svg class="i"><use href="#device-mobile"/></svg><h3>Comunicación vía celular</h3><p>Respuesta y reporte inmediato con el cliente.</p></div>
+        <div data-r><svg class="i"><use href="#security-camera"/></svg><h3>Cámaras de vigilancia</h3><p>Monitoreo y sistemas de control avanzados.</p></div>
+        <div data-r><svg class="i"><use href="#car-profile"/></svg><h3>Vehículos de supervisión</h3><p>Supervisión efectiva y presencia en sitio.</p></div>
+        <div data-r><svg class="i"><use href="#motorcycle"/></svg><h3>Motocicletas</h3><p>Movilidad rápida en rondines y traslados.</p></div>
+        <div data-r><svg class="i"><use href="#map-pin-line"/></svg><h3>Puntos automatizados de rondín</h3><p>Trazabilidad y control de recorridos.</p></div>
+        <div data-r><svg class="i"><use href="#monitor-play"/></svg><h3>Sistemas de control y CCTV</h3><p>Diseño de sistemas de control y videovigilancia.</p></div>
+        <div data-r><svg class="i"><use href="#clock-clockwise"/></svg><h3>Supervisión 24/7</h3><p>Operación y soporte permanente en cada plaza.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     7 · EQUIPO Y TECNOLOGÍA · UNIDADES
-     ============================================================ -->
-<section class="sec">
+<!-- UNIDADES DE SUPERVISIÓN -->
+<section class="sec line fleet">
+  <div class="wrap row">
+    <p class="tag" data-r>Unidades de supervisión</p>
+    <div class="body">
+<h2 data-r>Flotilla rotulada y en operación</h2><p class="intro" data-r>Unidades identificadas con la imagen institucional, dedicadas a la supervisión permanente de los servicios en cada plaza y al soporte de rondines y relevos.</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="cars" data-r>
+    <div><img src="img/unidad-1.webp" alt="Unidad de supervisión gris rotulada" width="590" height="262" loading="lazy"></div>
+    <div><img src="img/unidad-2.webp" alt="Unidad de supervisión blanca rotulada, vista lateral" width="597" height="219" loading="lazy"></div>
+    <div><img src="img/unidad-3.webp" alt="Unidad de supervisión roja rotulada" width="500" height="231" loading="lazy"></div>
+    <div><img class="c4" src="img/unidad-4.webp" alt="Unidad de supervisión blanca rotulada, vista frontal" width="437" height="364" loading="lazy"></div>
+  </div></div>
+</section>
+
+<!-- AUTORIZACIONES -->
+<section class="sec mist perms" id="autorizaciones">
+  <div class="wrap row">
+    <p class="tag" data-r>Autorizaciones y certificaciones</p>
+    <div class="body">
+<h2 data-r>Permisos federales, estatales y municipales</h2>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">08 · Equipo y tecnología</p>
-      <h2>
-        <span>Estructuras de seguridad</span>
-        <span class="indent accent">personalizadas</span>
-      </h2>
-      <p class="sub">
-        Adecuamos cada proyecto a sus necesidades específicas, por lo cual contamos con el
-        equipamiento de comunicación, tecnología y movilidad que se requiera.
-      </p>
-    </div>
-
-    <div class="tech mt rv">
-      <div class="cell"><span class="num">01</span><h3>Radios de frecuencia</h3><p>Comunicación inmediata entre elementos y central.</p></div>
-      <div class="cell"><span class="num">02</span><h3>Comunicación vía celular</h3><p>Respuesta y reporte inmediato con el cliente.</p></div>
-      <div class="cell"><span class="num">03</span><h3>Cámaras de vigilancia</h3><p>Monitoreo y sistemas de control avanzados.</p></div>
-      <div class="cell"><span class="num">04</span><h3>Vehículos de supervisión</h3><p>Supervisión efectiva y presencia en sitio.</p></div>
-      <div class="cell"><span class="num">05</span><h3>Motocicletas</h3><p>Movilidad rápida en rondines y traslados.</p></div>
-      <div class="cell"><span class="num">06</span><h3>Puntos automatizados de rondín</h3><p>Trazabilidad y control de recorridos.</p></div>
-      <div class="cell"><span class="num">07</span><h3>Sistemas de control y CCTV</h3><p>Diseño de sistemas de control y videovigilancia.</p></div>
-      <div class="cell"><span class="num">08</span><h3>Supervisión 24/7</h3><p>Operación y soporte permanente en cada plaza.</p></div>
-    </div>
-
-    <div class="sec-head rv" style="margin-top:clamp(56px,7vw,96px)">
-      <p class="eyebrow">09 · Unidades de supervisión</p>
-      <h2>
-        <span>Flotilla rotulada</span>
-        <span class="indent accent">y en operación</span>
-      </h2>
-      <p class="sub">
-        Unidades identificadas con la imagen institucional, dedicadas a la supervisión permanente
-        de los servicios en cada plaza y al soporte de rondines y relevos.
-      </p>
-    </div>
-
-    <div class="fleet mt rv">
-      <div><img src="img/unidad-1.png" alt="Unidad de supervisión"></div>
-      <div><img src="img/unidad-2.png" alt="Unidad de supervisión"></div>
-      <div><img src="img/unidad-3.png" alt="Unidad de supervisión"></div>
-      <div><img src="img/unidad-4.png" alt="Unidad de supervisión"></div>
-    </div>
+    <article class="fed" data-r>
+      <div><h3>Federal, Comisión Nacional de Seguridad</h3><p class="code"><span class="nb">DGSP/193-16/3178</span></p></div>
+      <ul><li>Exp. 193/2016</li><li>Registro federal permanente</li><li>Todo el territorio nacional</li></ul>
+    </article>
+    <table class="reg" data-r>
+      <caption class="sr">Permisos estatales, municipales y registro REPSE</caption>
+      <thead><tr><th scope="col">Autoridad</th><th scope="col">Folio</th><th scope="col">Vigencia y detalle</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ciudad de México, SSC</th><td class="code">Permiso 1022-17</td><td>Exp. 4563-17<br>Revalidado 24 nov 2024</td></tr>
+        <tr><th scope="row">Estado de México</th><td class="code">SS/087/23-10/II-SP-RA-I</td><td>Vigencia 03 oct 2023 al 03 oct 2025</td></tr>
+        <tr><th scope="row">Nuevo León, DCSESSP</th><td class="code">DCSESPNL/223-24/II</td><td>Revalidación anual 2024, 2025</td></tr>
+        <tr><th scope="row">Guanajuato</th><td class="code">Registro 3.20.III.16.23</td><td>Vigencia 15 jul 2024 al 15 jul 2025</td></tr>
+        <tr><th scope="row">Municipio de León, Gto.</th><td class="code">ID CM:SSPPC.2020.II.916/2</td><td>Conformidad municipal</td></tr>
+        <tr><th scope="row">Nayarit, SSPC</th><td class="code">NAY-SSPC/DGN-SP-018-23-I</td><td>Revalidación 2025</td></tr>
+        <tr><th scope="row">Michoacán de Ocampo</th><td class="code">SSPSP-0062025</td><td>Vigencia 13 mar 2025 al 13 mar 2026</td></tr>
+        <tr><th scope="row">Querétaro, SSC</th><td class="code">S.S.C./S.S.P./657</td><td>Vigilancia en inmuebles</td></tr>
+        <tr><th scope="row">REPSE, STPS</th><td class="code">STPS/UTD/DGIFT/AR142764/2024</td><td>Folio de ingreso 35946</td></tr>
+      </tbody>
+    </table>
+    <p class="modality" data-r><b>Modalidad autorizada:</b> II. Seguridad privada en los bienes. Vigilancia y protección de bienes.</p>
   </div>
 </section>
 
-<!-- ============================================================
-     8 · AUTORIZACIONES
-     ============================================================ -->
-<section class="sec sec--dark" id="autorizaciones">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">10 · Autorizaciones y certificaciones</p>
-      <h2>
-        <span>Permisos federales,</span>
-        <span class="indent accent">estatales y municipales</span>
-      </h2>
+<!-- COBERTURA -->
+<section class="sec cover" id="cobertura">
+  <div class="wrap cover-in">
+    <div class="cover-txt">
+      <p class="tag" data-r>Cobertura nacional</p>
+      <h2 data-r>Presencia en 12 estados de la República</h2>
+      <p class="intro" data-r>Contamos con permiso federal para prestar servicios en todo el territorio nacional y con presencia operativa y atención localizada en los siguientes estados.</p>
+      <ul class="states" id="states" data-r>
+        <li data-s="mexico">Estado de México</li>
+        <li data-s="cdmx">Ciudad de México</li>
+        <li data-s="nuevo-leon">Nuevo León</li>
+        <li data-s="san-luis-potosi">San Luis Potosí</li>
+        <li data-s="aguascalientes">Aguascalientes</li>
+        <li data-s="zacatecas">Zacatecas</li>
+        <li data-s="jalisco">Jalisco</li>
+        <li data-s="michoacan">Michoacán</li>
+        <li data-s="guanajuato">Guanajuato</li>
+        <li data-s="queretaro">Querétaro</li>
+        <li data-s="nayarit">Nayarit</li>
+        <li data-s="morelos">Morelos</li>
+      </ul>
     </div>
-
-    <div class="perms mt rv">
-      <div class="perm">
-        <h3>Federal · Comisión Nacional de Seguridad</h3>
-        <code>DGSP/193-16/3178 · Exp. 193/2016</code>
-        <p>Registro federal permanente · Todo el territorio nacional</p>
-      </div>
-      <div class="perm">
-        <h3>Ciudad de México · SSC</h3>
-        <code>Permiso 1022-17 · Exp. 4563-17</code>
-        <p>Revalidado 24 · nov · 2024</p>
-      </div>
-      <div class="perm">
-        <h3>Estado de México</h3>
-        <code>SS/087/23-10/II-SP-RA-I</code>
-        <p>Vigencia 03 · oct · 2023 al 03 · oct · 2025</p>
-      </div>
-      <div class="perm">
-        <h3>Nuevo León · DCSESSP</h3>
-        <code>DCSESPNL/223-24/II</code>
-        <p>Revalidación anual 2024 · 2025</p>
-      </div>
-      <div class="perm">
-        <h3>Guanajuato</h3>
-        <code>Registro 3.20.III.16.23</code>
-        <p>Vigencia 15 · jul · 2024 al 15 · jul · 2025</p>
-      </div>
-      <div class="perm">
-        <h3>Municipio de León, Gto.</h3>
-        <code>ID CM:SSPPC.2020.II.916/2</code>
-        <p>Conformidad municipal</p>
-      </div>
-      <div class="perm">
-        <h3>Nayarit · SSPC</h3>
-        <code>NAY-SSPC/DGN-SP-018-23-I</code>
-        <p>Revalidación 2025</p>
-      </div>
-      <div class="perm">
-        <h3>Michoacán de Ocampo</h3>
-        <code>SSPSP-0062025</code>
-        <p>Vigencia 13 · mar · 2025 al 13 · mar · 2026</p>
-      </div>
-      <div class="perm">
-        <h3>Querétaro · SSC</h3>
-        <code>S.S.C./S.S.P./657</code>
-        <p>Vigilancia en inmuebles</p>
-      </div>
-      <div class="perm">
-        <h3>REPSE · STPS</h3>
-        <code>STPS/UTD/DGIFT/AR142764/2024</code>
-        <p>Folio de ingreso 35946</p>
-      </div>
-    </div>
-
-    <p class="modality rv">
-      Modalidad autorizada: II. Seguridad privada en los bienes ·
-      Vigilancia y protección de bienes
-    </p>
+    <div class="map" data-r><svg viewBox="0 0 1000 674" role="img" aria-label="Mapa de México con los 12 estados donde Enlace Operativo tiene presencia">
+<path d="M 73 9.23 123.94 32.75 187.71 61.23 211.7 62.92 254.1 65.17 250.83 83.44 258.23 90.9 261.51 92.38 264.89 95.99 265.6 113.27 264.93 114.72 262.08 136.34 259.03 136.45 260.66 159.69 259.68 165.65 262.61 176.35 258.68 179.1 251.54 176.96 245.38 177.13 242.72 180.63 246.29 190.73 249.88 193.51 250.88 196.47 254.29 199.64 253.67 201.55 257.07 204.8 257.75 213.05 256.22 217.76 259.37 223.04 262.79 225.52 261.15 231.98 239.56 248.17 235.85 247.35 236.03 241.9 230.68 235.25 226.8 232.99 221.96 234.56 216.89 229.78 215.42 220.2 213.4 218.07 209.82 218.33 203.48 216.29 199.89 212.52 197.08 206.92 195.26 207.13 193.4 198.81 195.21 190.52 192.6 188.11 188.21 186.77 186.32 188.54 182.08 185.05 180.07 185.92 174.12 181.31 167.68 168.8 160.28 165.39 158.9 160.75 154.08 155.41 155.07 153.25 147.27 145.99 144.6 132.28 139.7 130.24 141.35 126.31 137.59 121.2 132.6 110.1 130.57 109.34 131.23 99.73 128.48 95.74 128.16 90.54 124.77 86.45 122.19 81.14 121.04 75.8 124.56 63.34 122.58 60.93 109.15 56.98 107.41 54.72 106.26 49.26 99.75 45.05 94.59 48.52 90.5 48.06 80.52 40.42 77.94 37.1 75.04 36.73 67.46 30.68 67.53 22.04 65.36 16.8 70.26 9.27 73 9.23 Z M 142.77 152.83 139.32 152.38 133.11 148.19 136.5 144.9 136.31 141.05 138.63 136.56 143.75 136.07 143.8 139.31 145.98 143.75 142.77 152.83 Z"/>
+<path d="M 73 9.23 70.26 9.27 65.36 16.8 67.53 22.04 67.46 30.68 70.38 35.36 71.43 40.42 68.73 44.97 66.4 58.24 67.66 64.15 70.99 66.87 71.4 74.17 70.69 78.09 72.19 86.08 70.43 94.86 73.79 103.11 76.96 105.63 77.7 110.28 81.54 111.01 88.19 118.06 96.44 125.71 100.72 131.77 99.54 132.94 104.45 143.37 111.18 147.82 113.04 151.5 115.3 160.49 118.44 162.54 121.7 162.06 123.15 165.59 122.15 169.14 124.42 172.75 123.65 175.26 124.88 179.81 82.73 176.41 81.47 171.89 83.54 168.9 81.51 166.91 84.8 159.72 81.4 152.49 78.02 151.77 74.45 144.04 70.55 141.29 67.83 134.82 64.99 133.72 57.82 123.48 51.1 120.98 48.28 116.98 41.75 113.36 35.89 107.47 35.52 100.81 33.01 99.35 34.34 94.87 33.52 85.4 27.26 79.86 28.37 74.51 27.87 67.57 24.63 65.51 22.64 61.73 19.93 61.48 21.46 54.5 20.71 51.79 15.58 43.08 11.42 38.49 14.33 27.46 10.29 25.11 7.83 22 5.51 12.06 3.23 10.71 1 3.86 1.09 1 43 1.51 76.67 1.62 73.83 5.77 73 9.23 Z M 47.18 160.72 47.88 167.07 45.79 171.76 41.95 168.21 45.37 164.52 47.18 160.72 Z M 115.76 139.89 112.8 139.86 102.27 126.12 103.92 121.69 106.24 121.92 109.88 127.67 109 130.33 114.97 131.55 115.76 139.89 Z"/>
+<path d="M 262.79 225.52 259.37 223.04 256.22 217.76 257.75 213.05 257.07 204.8 253.67 201.55 254.29 199.64 250.88 196.47 249.88 193.51 246.29 190.73 242.72 180.63 245.38 177.13 251.54 176.96 258.68 179.1 262.61 176.35 259.68 165.65 260.66 159.69 259.03 136.45 262.08 136.34 264.93 114.72 265.6 113.27 264.89 95.99 261.51 92.38 258.23 90.9 250.83 83.44 254.1 65.17 277.96 66.27 278.67 49.65 332.24 51.8 337.18 54.03 339.31 59.18 343.02 64.18 348.02 66.2 352.43 70.33 355.3 74.41 360.82 78.56 361.87 81.12 367.84 86.88 372.09 88.46 379.01 93.52 382.8 98.21 383.81 102.4 389.09 111.56 388.95 120.78 392.38 126.54 393.57 130.96 399.33 135.85 401.95 136.3 408.6 143.3 417.05 145.67 420.9 149.54 425.13 150.49 430.55 155.14 432.51 155.08 413.44 191.06 410.91 195.46 421.33 242.3 411.05 237.9 405.34 237.36 401.4 239.12 391.8 251.84 389.22 252.54 381.55 247.43 376.47 246.71 372.27 244.83 365.26 248.08 357.84 243.75 353.86 239.03 349.65 239.13 342.6 233.62 335.82 243.64 335.6 248.4 329.81 249.99 328.87 252.88 330.29 259.14 328.6 262.47 325.29 264.07 324.4 271.83 318.39 277 311.24 276.45 305.15 270.69 300.86 267.75 298.36 259.81 296.11 258.04 284.83 255.21 283.98 254.42 282.91 240.32 277.84 232.23 276.52 227.91 271.59 226.24 269.84 223.59 265.97 222.09 262.79 225.52 Z"/>
+<path d="M 421.33 242.3 410.91 195.46 413.44 191.06 432.51 155.08 437.78 156.63 442.98 149.61 445.94 148.04 446.41 143.51 449.79 134.39 452.91 128.84 458.31 127.35 461.82 127.64 464.56 123.35 471.34 126.74 475.74 126.15 486.65 127.7 493.81 128.04 495.26 131.31 499.94 133.73 501.75 137.73 505.8 139.22 506.51 141.79 512.99 146.12 514.75 149.67 517.79 151.76 519.29 158.78 522.74 163.14 523.59 166.68 526.77 170.89 530.55 181.72 533.41 184.96 537.42 186.84 539.91 191.72 543.93 196.01 546.35 200.76 541.19 205.64 534.11 200.12 529.29 203.58 527.58 207.21 526.02 215.38 519.75 217.34 514.08 221.64 514.2 227.21 518.38 225.77 522.29 228.13 521.28 237.95 517.24 243.38 515.85 239.2 500.7 252.45 504.25 255.7 506.58 260.31 510.04 263.04 512.95 267.59 513.05 273.86 522.25 287.36 526.28 289.97 531.21 289.78 534.28 291.7 532.73 294.73 528.72 295.37 523.77 294.09 519.5 294.77 515.75 297.17 513.63 301.06 517.11 303.91 514.98 306.45 515.82 311.68 514 318.46 510.76 316.78 505.02 315.75 501.64 310.09 496.81 309.55 492.81 311.85 489.05 309.76 488.49 307 482.59 304.98 479.49 299.96 469.08 296.76 455.47 298.11 452.61 299.79 447.66 306.14 446.71 312.57 442.43 309.68 436.85 308.13 433.14 305.36 432.39 299.9 428.67 297.36 424.69 291.57 427.54 286.86 425.5 282.69 431.11 276.98 430.42 261.42 432.58 256.37 431.17 251.01 421.33 242.3 Z"/>
+<path d="M 549.54 204.42 553.16 205.23 556.24 207.84 557.46 213.21 556.71 216.44 558.94 221.21 558.06 226.74 565.22 235.03 568.17 245.46 570.88 250.27 580.45 251.51 585.68 256.02 587.6 255.22 594.67 257.55 599.62 261.76 613.53 261.8 617.6 262.74 626.21 269.06 631.78 264.9 635.53 264.69 634.98 273.58 630.27 285.93 625.88 293.78 620.21 318.21 618.59 336.82 618.69 346.65 617.65 364.19 618.85 374.68 617.25 380.71 614.24 387.49 618.27 400.24 607.6 396.91 603.93 393.07 600.6 395.85 595.77 395.02 589.78 395.68 584.73 396.27 583.16 397.89 578.84 397.62 568.28 394.67 563.69 386.55 557.79 388.94 543.03 383.46 541.21 380.16 545.35 376.84 540.43 366.55 540.83 360.18 545.46 361.58 543.83 356.03 547.49 348.19 555.55 347.11 560 340.07 555.6 336.21 554.76 333.57 556.02 325.99 554.88 319.87 551.44 321.39 550.48 317.86 553.32 315.27 556.77 314.97 559 311.49 568.43 306.27 570.02 301.3 573.56 297.33 576.2 299.1 579.07 297.98 592.85 285.74 588.95 282.98 588.71 265.84 580.23 262.79 577.7 266.11 573.28 261.74 568.92 262.15 568.08 255.02 565.39 254.51 562.28 250.96 559.87 250.79 560.94 244.56 559.94 242.56 553.41 238.71 554.9 234.93 550.33 232.76 549.37 229.23 550.86 224 547.46 211.35 543.34 210.76 543.09 208.11 549.54 204.42 Z"/>
+<path d="M 925.5 540.28 924.97 537.38 928.54 530.75 926.92 522.71 927.28 520.21 924.38 513.17 924.41 503.21 926.31 500.39 925.95 493.64 921.14 487.19 912.26 481.04 910.64 479.09 911.7 472.78 917.39 471.48 922.13 467.75 927.06 466.68 933.63 461.22 942.3 456.63 944.35 452.14 947.68 450.24 949.22 446.82 956.23 446.06 959.81 443.81 967.09 437.15 970.78 425.47 968.46 419.99 969.82 412.96 968.58 405.72 970.93 406.66 979.05 406.72 982.45 403.56 981.93 399.94 986.76 401.4 989.71 405.49 993.05 405.61 994.37 413.87 997.03 415.08 994.8 420.61 993.66 426.8 987.99 436.07 982.73 441.27 976.68 452.97 976.2 457.51 976.87 464.22 972.1 471.18 968.54 472.45 971.38 477 979.75 475.95 979.66 478.38 976.76 481.83 978.1 484.59 976.98 491.87 975.41 496.17 974.4 505.61 972.58 508.94 971.91 519.13 969.88 524.65 966.07 518.36 960.91 516.82 962.86 509.57 961.01 502.95 958.92 505.81 953.78 517.77 946.64 518.71 943.04 528.21 940.46 530.57 939.5 535.3 935.02 541.74 928.73 538.23 925.5 540.28 Z M 999 435.89 997.8 440.24 993.99 446.67 990.75 446.32 990.73 442.51 992.74 438.22 999 435.89 Z"/>
+<path d="M 910.64 479.09 912.26 481.04 921.14 487.19 925.95 493.64 926.31 500.39 924.41 503.21 924.38 513.17 927.28 520.21 926.92 522.71 928.54 530.75 924.97 537.38 925.5 540.28 925.46 545.34 862.36 550.54 861.39 551.13 860.9 545.05 856.76 545.2 849.3 542.61 840.33 541.61 838.49 547.36 829.42 547.43 819.64 540.68 819.13 529.95 811.87 530.62 809.7 529.06 806.92 523.92 809.68 522.9 821.63 520.97 825.56 521.07 824.46 526.73 828.39 526.5 830.26 528.6 840.26 528.91 841.5 526.52 847.31 523.83 849.21 517.72 845.58 516.69 843.05 512.88 852.05 507.2 859.49 501.24 866 492.92 865.82 481.49 867.1 477.92 873.13 472.29 872.03 467.05 871.82 454.55 870.92 450.01 871.71 442.32 873.8 439.15 874.25 449.26 879.7 450.18 882.26 453.1 885.92 453.25 893.03 457.93 895.47 462.54 902.07 466.32 904.96 470.8 908.88 474.62 910.64 479.09 Z"/>
+<path d="M 806.92 523.92 809.7 529.06 811.87 530.62 819.13 529.95 819.64 540.68 829.42 547.43 838.49 547.36 840.33 541.61 849.3 542.61 856.76 545.2 860.9 545.05 861.39 551.13 862.9 571.26 847.37 572.34 847.07 567.39 844.73 565.07 839.83 563.35 836.84 556.21 833.89 556.15 833.43 551.56 825.91 549.95 817.7 556.6 813.37 558.46 811.09 561.9 802.63 570.69 797.39 569.81 794.74 565.97 791.87 564.84 790.68 558.02 790.89 552.1 787.66 552.64 783.68 550 779.6 550.8 776.78 562.96 773.75 566.26 771.19 572.93 769.2 571.38 769.93 566.72 765.49 562.38 758.17 559.6 756.84 556.96 753.01 555.35 753.7 551.21 750.24 543.55 765.78 537.26 769.27 534.8 773.95 533.59 791.57 532.36 794.46 531.43 800.19 525.3 806.92 523.92 Z"/>
+<path d="M 771.19 572.93 773.75 566.26 776.78 562.96 779.6 550.8 783.68 550 787.66 552.64 790.89 552.1 790.68 558.02 791.87 564.84 794.74 565.97 797.39 569.81 802.63 570.69 811.09 561.9 813.37 558.46 817.7 556.6 825.91 549.95 833.43 551.56 833.89 556.15 836.84 556.21 839.83 563.35 844.73 565.07 847.07 567.39 847.37 572.34 852.57 574.36 861.2 583.69 873.39 589.07 877.42 594.44 877.09 596.78 883.48 599.92 886.45 602.74 884.57 606.16 885.77 609.24 884.19 613.15 840.26 616.56 839.33 617.46 825.15 646.4 825.33 648.32 830.37 654.02 827.69 657.08 826.84 663.86 828.17 667.91 826.84 672.88 823.22 671.48 808.16 658.27 803.31 652.16 797.4 649.11 788.1 640.96 772.13 629.46 761.55 623.75 763 620.78 756.29 618.94 757.69 614.28 754.09 605.8 756.95 599.98 756.87 594.44 760.89 591.73 762.14 586.82 761.67 581.77 769.69 575.8 771.19 572.93 Z"/>
+<path d="M 414.02 533.03 405.81 526.16 393.63 520.58 392.9 517.29 389.51 517.5 384.63 515.76 386.65 512.16 397.88 509.73 401.17 504.21 404.56 503.72 411.16 507.09 418.08 503.9 419.25 506.82 422.83 510.21 421.75 518.39 423.35 523.02 419.55 526.07 414.02 533.03 Z"/>
+<path d="M 82.73 176.41 124.88 179.81 124.19 184.74 129.32 192.82 136.4 196.66 138.68 204.1 142.46 211.86 147.05 213.84 146.5 218.88 150.91 224.71 149.55 228.05 154.62 235.54 156.66 234.13 153.08 229.92 152.81 222.34 160.77 230.23 160.18 234.58 164.2 237 163.29 241.24 167.22 253.47 165.58 257.38 166.89 264.24 169.48 266.42 170.32 270.49 175.43 276.53 178.75 288.3 183.33 293.37 186.23 301.07 183.74 305.52 182.95 310.11 184.42 317.3 188.09 322.94 193.37 324.61 196.85 323.29 196.02 319.15 199.39 318.82 201.21 322.23 206.21 325.57 206.98 330.11 212.35 329.81 211.77 333.84 216.18 339.69 216.51 345.2 223.18 348.77 224.67 352.57 224.39 358.46 220.45 365.17 214.18 367.65 207.71 373.04 205.71 373 201.15 367.43 199.45 356.23 195.2 347.93 186.43 342.27 171.87 325.91 158.86 317.01 153.37 311.19 151.66 306.93 147 309.56 146.17 304.09 142.56 299.28 138.51 299.17 137.5 287.65 140.09 281.5 141.52 268.16 141.32 264.92 138.01 254.36 135.04 252.14 133.71 247.34 130.66 244.09 128.76 244.89 121.56 239.4 111.29 230.21 111.55 228.36 106.86 222.77 97.32 221.98 95.82 224.58 92.75 224.1 90.09 221.15 87.56 215.47 81.47 213.92 78.29 208.94 72.68 206.96 66.53 203.06 66.45 196.87 63.74 194.02 59.41 192.02 55.02 185.23 51.35 184.13 50.04 180.1 54.29 179.97 64.44 183.15 67.87 183.46 73.82 180.28 74.78 185.47 78.85 188.25 85.23 189.3 84.2 185.75 80.47 186.99 78.61 182.45 80.03 180.71 78.06 176.03 79.99 176.19 81.58 176.32 82.46 176.39 82.73 176.41 Z M 148.84 311.85 149.96 316.63 141.74 308.74 145.32 308.91 148.84 311.85 Z"/>
+<path d="M 239.56 248.17 261.15 231.98 262.79 225.52 265.97 222.09 269.84 223.59 271.59 226.24 276.52 227.91 277.84 232.23 282.91 240.32 283.98 254.42 284.83 255.21 296.11 258.04 298.36 259.81 300.86 267.75 305.15 270.69 311.24 276.45 306.92 281.43 305.68 284.35 304.38 292.74 307.02 302.71 316.08 310.93 320.31 319.17 321.04 323.35 323.95 326.16 327.36 326.42 331.84 322.85 334.46 322.97 339.11 327 342.41 334.77 344.94 336.38 343.36 339.66 343.77 347.95 346.02 353.38 349.65 357.22 350.42 363.34 354.94 368.36 360.26 368.97 360.29 373.23 357.41 375.34 358.02 378 353.88 381.94 356.67 385.9 358.06 390.84 357.19 392.83 352.24 390.75 348.45 392.08 345.99 387.3 341.31 381.94 338.33 380.09 332.2 371.8 325.32 365.07 322.38 358.51 313.54 350 310.15 342.06 305.83 337 294.67 328.33 289.33 323.02 291.57 321.15 290.36 317.03 286.78 318.83 283.01 316.89 280.42 313.57 274.67 311.39 273.51 306.34 269.68 302.6 268.82 298.77 271.58 297.41 271.67 294.12 268.07 291.91 264.2 292.19 260.49 288.06 251.45 282.64 249.57 277.78 246.36 279.33 238.88 277.26 237.26 273.07 228.62 267.33 229.29 259 234.32 251.38 234.64 251.26 236.4 250.51 238.95 249 239.56 248.17 Z"/>
+<path d="M 968.58 405.72 969.82 412.96 968.46 419.99 970.78 425.47 967.09 437.15 959.81 443.81 956.23 446.06 949.22 446.82 947.68 450.24 944.35 452.14 942.3 456.63 933.63 461.22 927.06 466.68 922.13 467.75 917.39 471.48 911.7 472.78 910.64 479.09 908.88 474.62 904.96 470.8 902.07 466.32 895.47 462.54 893.03 457.93 885.92 453.25 882.26 453.1 879.7 450.18 874.25 449.26 873.8 439.15 874.85 431.41 882.42 425.96 892.76 420.67 915.12 415.82 929.13 411.05 932.18 407.99 937.41 405.99 943.09 406.12 948.1 403.46 953.85 403.49 968.58 405.72 Z"/>
+<path d="M 589.78 395.68 595.77 395.02 600.6 395.85 603.93 393.07 607.6 396.91 618.27 400.24 619.18 406.7 624.58 416.04 628.2 420.06 634.94 425.76 634.03 431.02 629.75 430.43 632.8 426.07 629.02 423.19 624.13 417.57 623.19 423.37 628.95 431.82 634.8 444.27 639.93 453.06 641.73 458.96 645.89 463.67 658.72 476.26 666.72 486.54 670.52 498.55 673.68 506.57 678.01 509.67 682.29 515.34 684.53 515.52 689.42 527.83 693.67 526.16 701.88 527.63 711.88 527.12 719.33 532.38 726.19 533.21 734.75 545.02 738.82 546.48 750.24 543.55 753.7 551.21 753.01 555.35 756.84 556.96 758.17 559.6 765.49 562.38 769.93 566.72 769.2 571.38 771.19 572.93 769.69 575.8 761.67 581.77 723.99 581.33 721.6 576.16 718.85 575.16 712.21 568.44 710.18 565.23 705.22 567.23 699.74 571.48 693.21 570.96 688.84 562.1 693.24 554.14 690.86 549.65 686.64 548.22 681.31 549.23 677.04 547.27 676.16 544.25 671.5 539.16 670.17 535.13 663.59 532.7 659.27 540.28 656.56 535.23 650.08 536.82 646.39 535.57 644.7 532 638.58 530.94 637.72 526.37 641.22 522.46 639.62 513.46 644.99 512.61 649.27 508.46 640.74 506.89 634.67 498.41 636.88 493.99 637.14 486.82 642.3 479.68 642.27 477.29 633.48 473.41 628.81 478.06 623.68 476.33 620.68 473.31 620.66 467.25 625.16 467.96 627.86 464.64 624.17 460.99 619.92 453.55 615.9 453.94 614.63 456.75 614.3 463.37 612.67 465.81 611.75 459.38 608.65 458.46 601.15 467.93 595.54 470.72 593.1 466.76 595.05 461.15 597.44 459.18 598.77 451.82 604.22 453.44 604.23 449.44 607.62 444.45 604.71 441.66 597.91 440.85 594.99 437.79 596.63 434.44 594.12 432.85 593.49 428.26 589.59 425.28 590.14 422.49 594.69 419.9 592.82 411.92 595.74 411.55 598.68 405.19 598.15 401.09 589.78 395.68 Z"/>
+<path d="M 468.92 561.59 469.27 552.75 476.91 551.2 479.23 546.96 478.58 541.89 480.48 537.57 487.25 537.44 492.62 541.19 500.82 538.95 508.95 538.84 510.09 540.15 519.19 539.91 517.11 529.85 520.74 529.39 522.85 526.57 528.73 527.5 529.59 534.68 532.55 538.85 531.99 541.68 535.22 543.97 539.61 540.28 542.24 535.91 549.95 533.83 552.24 535.32 556.5 530.04 562.31 533.23 565.39 538.53 568.19 541.23 574.8 539.5 578.12 544.81 578.86 548.37 587.52 556.19 595.77 559.02 600.62 558.59 603.11 561.03 603.84 562.27 601.91 570.29 604.2 576.18 604.23 581.38 607.98 585.48 610.74 585.69 616.1 592.5 614.25 597.16 613.88 601.63 610.85 604.43 608.03 604.6 608.31 609.16 604.87 609.7 605.39 614.43 602.92 616.89 597.24 619.01 589.15 610.48 586.34 611.54 567.89 606.77 559.69 606.37 554.85 604.69 545.89 598.23 509.84 586 503.67 580.18 494.01 576.05 492.57 572.82 487.36 570.86 481.48 562.73 473.56 559.05 468.92 561.59 Z"/>
+<path d="M 761.67 581.77 762.14 586.82 760.89 591.73 756.87 594.44 756.95 599.98 754.09 605.8 757.69 614.28 756.29 618.94 754.57 616.38 751.18 617.21 746.07 614.41 744.38 616.45 748.88 619.63 751.06 618.7 756.02 620.8 755.36 622.37 743.57 618.23 734.27 618.39 738.15 614.99 735.61 612.13 731.87 614.9 728.48 610.09 721.25 616.36 727.32 618.15 715.43 620.69 708.59 627.75 690.12 633.99 680.48 639.72 673.53 639.53 669.12 641.06 664.6 639.37 658.71 638.73 652.3 636.21 647.25 632.83 643.46 631.77 634.04 630.88 625.37 630.73 614.06 624.22 612.65 622.63 601.16 620.39 597.24 619.01 602.92 616.89 605.39 614.43 604.87 609.7 608.31 609.16 608.03 604.6 610.85 604.43 613.88 601.63 614.25 597.16 616.1 592.5 610.74 585.69 607.98 585.48 604.23 581.38 604.2 576.18 601.91 570.29 603.84 562.27 603.11 561.03 606.78 560.14 609.12 556.28 618.18 555.49 619.11 558.94 622.01 558.93 624.59 556.3 621.46 551.54 624.53 545.4 628.68 544.6 627.64 550.13 631.37 552.79 633 556.45 635.32 556.51 639.12 550.72 643.48 549.41 649.23 551.2 654.14 546.56 657.29 544.99 659.27 540.28 663.59 532.7 670.17 535.13 671.5 539.16 676.16 544.25 677.04 547.27 681.31 549.23 686.64 548.22 690.86 549.65 693.24 554.14 688.84 562.1 693.21 570.96 699.74 571.48 705.22 567.23 710.18 565.23 712.21 568.44 718.85 575.16 721.6 576.16 723.99 581.33 761.67 581.77 Z"/>
+<path d="M 612.67 465.81 614.3 463.37 614.63 456.75 615.9 453.94 619.92 453.55 624.17 460.99 627.86 464.64 625.16 467.96 620.66 467.25 620.68 473.31 623.68 476.33 628.81 478.06 633.48 473.41 642.27 477.29 642.3 479.68 637.14 486.82 636.88 493.99 634.67 498.41 640.74 506.89 649.27 508.46 644.99 512.61 639.62 513.46 641.22 522.46 637.72 526.37 638.58 530.94 644.7 532 646.39 535.57 650.08 536.82 656.56 535.23 659.27 540.28 657.29 544.99 654.14 546.56 649.23 551.2 643.48 549.41 639.12 550.72 635.32 556.51 633 556.45 631.37 552.79 627.64 550.13 628.68 544.6 624.53 545.4 621.46 551.54 624.59 556.3 622.01 558.93 619.11 558.94 618.18 555.49 609.12 556.28 606.78 560.14 603.11 561.03 600.62 558.59 595.77 559.02 587.52 556.19 578.86 548.37 578.12 544.81 586.49 539.32 591.1 541.69 588.32 532.06 588.8 527.65 591.36 524.68 591.66 519.83 591.99 513.74 590.46 506.44 591.47 503.78 597.57 504.49 601.71 511.6 607.35 516.4 612.23 512.51 616.49 514.24 619.3 512.2 619.86 508.54 625.43 509.38 626.27 506.1 622.1 503.48 619.14 503.99 615.65 498.83 608.54 495.63 604.82 488.46 609.59 480.47 608.28 475.96 604.47 476.35 604.72 472.24 607.33 471.62 612.67 465.81 Z"/>
+<path d="M 594.12 432.85 596.63 434.44 594.99 437.79 597.91 440.85 604.71 441.66 607.62 444.45 604.23 449.44 604.22 453.44 598.77 451.82 597.44 459.18 595.05 461.15 593.1 466.76 595.54 470.72 601.15 467.93 608.65 458.46 611.75 459.38 612.67 465.81 607.33 471.62 604.72 472.24 604.47 476.35 608.28 475.96 609.59 480.47 604.82 488.46 608.54 495.63 604.2 494.21 602.1 498.21 593.7 497.44 590.72 499.27 592.47 493.54 589.17 489.61 584.4 488.4 579.9 490.87 580.59 484.68 577.95 482.84 571.62 485.27 565.39 493.54 563.19 487.95 560.69 486.42 561.76 482.46 559.52 478.96 553.71 478.1 549.24 473.59 549.97 466.13 555.95 464.23 561.23 460.52 560.1 457.82 561.05 454.18 563.64 451.88 565.65 447.03 565.26 443.99 569.92 443.62 576.24 441.41 576.14 438.03 579.69 437.12 583.74 441.21 591.64 439.74 591.74 433.71 594.12 432.85 Z"/>
+<path d="M 311.24 276.45 318.39 277 324.4 271.83 325.29 264.07 328.6 262.47 330.29 259.14 328.87 252.88 329.81 249.99 335.6 248.4 335.82 243.64 342.6 233.62 349.65 239.13 353.86 239.03 357.84 243.75 365.26 248.08 372.27 244.83 376.47 246.71 381.55 247.43 389.22 252.54 391.8 251.84 401.4 239.12 405.34 237.36 411.05 237.9 421.33 242.3 431.17 251.01 432.58 256.37 430.42 261.42 431.11 276.98 425.5 282.69 427.54 286.86 424.69 291.57 428.67 297.36 432.39 299.9 433.14 305.36 436.85 308.13 442.43 309.68 446.71 312.57 447.66 306.14 452.61 299.79 458.45 309.13 458.45 321.91 448.05 324.21 433.16 321.14 428.09 323.49 424.09 326.56 418.85 333.03 413.27 335.77 412.64 344.32 409.49 354.64 403.76 359.37 402.94 367.56 400.88 370.94 399.95 388.24 396.28 400.04 395.58 394.34 390.71 396.38 386.99 394.75 384.37 388.63 380.8 386.72 374.04 391.5 373.35 386.61 377.01 382.48 375.18 377.86 368.96 374.02 360.29 373.23 360.26 368.97 354.94 368.36 350.42 363.34 349.65 357.22 346.02 353.38 343.77 347.95 343.36 339.66 344.94 336.38 342.41 334.77 339.11 327 334.46 322.97 331.84 322.85 327.36 326.42 323.95 326.16 321.04 323.35 320.31 319.17 316.08 310.93 307.02 302.71 304.38 292.74 305.68 284.35 306.92 281.43 311.24 276.45 Z"/>
+<path d="M 591.47 503.78 590.72 499.27 593.7 497.44 602.1 498.21 604.2 494.21 608.54 495.63 615.65 498.83 619.14 503.99 622.1 503.48 626.27 506.1 625.43 509.38 619.86 508.54 619.3 512.2 616.49 514.24 612.23 512.51 607.35 516.4 601.71 511.6 597.57 504.49 591.47 503.78 Z"/>
+<path class="on" data-s="nuevo-leon" style="--n:0" d="M 514 318.46 515.82 311.68 514.98 306.45 517.11 303.91 513.63 301.06 515.75 297.17 519.5 294.77 523.77 294.09 528.72 295.37 532.73 294.73 534.28 291.7 531.21 289.78 526.28 289.97 522.25 287.36 513.05 273.86 512.95 267.59 510.04 263.04 506.58 260.31 504.25 255.7 500.7 252.45 515.85 239.2 517.24 243.38 521.28 237.95 522.29 228.13 518.38 225.77 514.2 227.21 514.08 221.64 519.75 217.34 526.02 215.38 527.58 207.21 529.29 203.58 534.11 200.12 541.19 205.64 546.35 200.76 549.54 204.42 543.09 208.11 543.34 210.76 547.46 211.35 550.86 224 549.37 229.23 550.33 232.76 554.9 234.93 553.41 238.71 559.94 242.56 560.94 244.56 559.87 250.79 562.28 250.96 565.39 254.51 568.08 255.02 568.92 262.15 573.28 261.74 577.7 266.11 580.23 262.79 588.71 265.84 588.95 282.98 592.85 285.74 579.07 297.98 576.2 299.1 573.56 297.33 570.02 301.3 568.43 306.27 559 311.49 556.77 314.97 553.32 315.27 550.48 317.86 551.44 321.39 554.88 319.87 556.02 325.99 554.76 333.57 555.6 336.21 560 340.07 555.55 347.11 547.49 348.19 543.83 356.03 545.46 361.58 540.83 360.18 540.43 366.55 531.33 366.19 527.54 367.15 526.4 360.26 526.9 356.76 525.52 351.37 525.68 345.52 522.54 341.57 521.7 338.08 521.39 328.69 514 318.46 Z"/>
+<path class="on" data-s="nayarit" style="--n:4" d="M 361.62 459.09 354.02 455.8 361.27 446.45 363.88 445.4 364.62 440.17 363.81 435.12 365.88 431.48 358.18 425.52 351.05 412.38 350.29 409.02 350.56 401.39 348.45 392.08 352.24 390.75 357.19 392.83 358.06 390.84 356.67 385.9 353.88 381.94 358.02 378 357.41 375.34 360.29 373.23 368.96 374.02 375.18 377.86 377.01 382.48 373.35 386.61 374.04 391.5 380.8 386.72 384.37 388.63 386.99 394.75 390.71 396.38 395.58 394.34 396.28 400.04 395.62 402.03 393.17 408.53 403.23 419.69 401.09 426.51 399.27 429.32 408.28 434.72 406.93 438.52 403.47 440.87 398.6 442.1 398.87 449.3 396.81 453.33 396.22 458.93 381.21 447.64 378.84 447.3 374.41 450.37 368.56 450.73 361.62 459.09 Z"/>
+<path class="on" data-s="jalisco" style="--n:5" d="M 423.35 523.02 421.75 518.39 422.83 510.21 419.25 506.82 418.08 503.9 411.16 507.09 404.56 503.72 401.17 504.21 397.88 509.73 386.65 512.16 384.63 515.76 379.78 512.78 377.23 512.71 370.03 507.46 367.73 500.36 362.16 496.39 352.96 482.79 352.16 476.56 347.33 468.92 351.65 466.08 360.17 465.33 363.16 462.84 361.62 459.09 368.56 450.73 374.41 450.37 378.84 447.3 381.21 447.64 396.22 458.93 396.81 453.33 398.87 449.3 398.6 442.1 403.47 440.87 406.93 438.52 408.28 434.72 399.27 429.32 401.09 426.51 403.23 419.69 393.17 408.53 395.62 402.03 402.4 399.25 408.66 398.04 409.46 393.99 407.27 390.88 407.66 383.68 414.57 385.12 413.97 389.16 412.04 391.16 410.65 399.32 411.97 404.72 415.09 391.52 418.64 390.4 420.27 392.87 417.64 400.23 417.72 407 424.18 407.14 425.61 403.25 428.68 399.37 426.37 396.84 428.25 393.23 436.38 399.82 439.29 403.02 435.46 412.23 430.92 412.67 427.09 414.7 422.75 418.74 422.93 426.67 417.86 430.72 415.03 437.65 420.29 441.52 428.08 443.16 432.59 445.81 438.49 447.12 438.67 439.03 443.51 438.46 451.38 434.17 452.95 428.06 448.32 426.59 448.89 421.44 453.33 420.58 457.29 423.04 466.95 424.1 472.12 420.81 473.17 417.23 478.54 413.95 480.11 411.69 482.89 413.69 487.7 414.85 491.21 418.12 489.19 420.41 490.62 425.58 487.27 429.98 489.48 436.15 485.56 440.24 482.66 440.46 479.82 443.45 473.28 453.54 471.92 458.78 475.64 462.46 475.52 465.14 471.41 471.3 466.47 472.99 464.59 472.19 457.66 473.91 451.45 477.41 438.63 480.91 439 486.4 442.55 485.7 448.12 486.95 449.62 491.28 446.8 491.93 447.24 496.77 449.27 500.67 448.96 504.57 453.53 504.04 455.79 507.85 451.98 513.54 449.53 512.56 444.08 514.54 440.43 519.8 435.75 521.68 429.7 520.1 427.87 522.65 423.35 523.02 Z"/>
+<path class="on" data-s="michoacan" style="--n:8" d="M 414.02 533.03 419.55 526.07 423.35 523.02 427.87 522.65 429.7 520.1 435.75 521.68 440.43 519.8 444.08 514.54 449.53 512.56 451.98 513.54 455.79 507.85 453.53 504.04 448.96 504.57 449.27 500.67 447.24 496.77 446.8 491.93 449.62 491.28 448.12 486.95 442.55 485.7 439 486.4 438.63 480.91 451.45 477.41 457.66 473.91 464.59 472.19 466.47 472.99 471.41 471.3 476.6 472.06 478.13 478.01 485.57 478.08 488.38 473.72 492.78 473.31 496.15 474.91 494.91 483.45 502.71 484.1 503.76 481.65 509.45 482.04 508.85 487.12 512.41 488.05 515.33 486.18 518.91 487.56 530.33 486.45 530.2 482.43 534.03 477.29 537.87 481.9 537.91 485.84 539.8 487.29 536.79 500.98 538.8 506.27 532.89 509.89 534 512.24 522.85 526.57 520.74 529.39 517.11 529.85 519.19 539.91 510.09 540.15 508.95 538.84 500.82 538.95 492.62 541.19 487.25 537.44 480.48 537.57 478.58 541.89 479.23 546.96 476.91 551.2 469.27 552.75 468.92 561.59 453.9 556.87 448.81 556.18 438.94 551.77 435.83 551.51 427.16 548.7 422.39 546.21 419.77 540.36 415.1 536.31 414.02 533.03 Z"/>
+<path class="on" data-s="mexico" style="--n:9" d="M 522.85 526.57 534 512.24 532.89 509.89 538.8 506.27 536.79 500.98 539.8 487.29 545.62 478.7 546.04 475.71 549.24 473.59 553.71 478.1 559.52 478.96 561.76 482.46 560.69 486.42 563.19 487.95 565.39 493.54 571.62 485.27 577.95 482.84 580.59 484.68 579.9 490.87 584.4 488.4 589.17 489.61 592.47 493.54 590.72 499.27 591.47 503.78 590.46 506.44 591.99 513.74 591.66 519.83 589.49 521.85 585.83 521.76 584.89 519.21 580.55 517.67 580.59 511.36 574.63 500.15 570.06 507.93 567.56 510.29 569.33 515.95 567.72 520.1 568.69 523.56 563.03 528.59 562.31 533.23 556.5 530.04 552.24 535.32 549.95 533.83 542.24 535.91 539.61 540.28 535.22 543.97 531.99 541.68 532.55 538.85 529.59 534.68 528.73 527.5 522.85 526.57 Z"/>
+<path class="on" data-s="morelos" style="--n:11" d="M 578.12 544.81 574.8 539.5 568.19 541.23 565.39 538.53 562.31 533.23 563.03 528.59 568.69 523.56 567.72 520.1 569.33 515.95 577.82 518.88 580.55 517.67 584.89 519.21 585.83 521.76 589.49 521.85 591.66 519.83 591.36 524.68 588.8 527.65 588.32 532.06 591.1 541.69 586.49 539.32 578.12 544.81 Z"/>
+<path class="on" data-s="queretaro" style="--n:7" d="M 539.8 487.29 537.91 485.84 537.87 481.9 534.03 477.29 530.97 475.17 527.09 469.24 526.82 465.3 524.2 458.15 527.26 450.41 532.49 452.34 537.27 452.91 539.91 451.5 541.63 442.64 544.78 441.03 549.36 442.53 552.8 440.06 550.46 437.65 550.46 432.98 552.81 429.45 558.01 433.83 564.46 432.25 566.06 428.92 570.58 425.17 576.14 438.03 576.24 441.41 569.92 443.62 565.26 443.99 565.65 447.03 563.64 451.88 561.05 454.18 560.1 457.82 561.23 460.52 555.95 464.23 549.97 466.13 549.24 473.59 546.04 475.71 545.62 478.7 539.8 487.29 Z"/>
+<path class="on" data-s="guanajuato" style="--n:6" d="M 471.41 471.3 475.52 465.14 475.64 462.46 471.92 458.78 473.28 453.54 479.82 443.45 482.66 440.46 485.56 440.24 489.48 436.15 487.27 429.98 490.62 425.58 489.19 420.41 491.21 418.12 493.64 418.8 497.84 416.92 500.12 420.6 510.3 421.33 521.8 430.68 526.17 429.84 527.61 424.91 529.36 423.81 540.62 428.18 544.69 431.6 550.46 432.98 550.46 437.65 552.8 440.06 549.36 442.53 544.78 441.03 541.63 442.64 539.91 451.5 537.27 452.91 532.49 452.34 527.26 450.41 524.2 458.15 526.82 465.3 527.09 469.24 530.97 475.17 534.03 477.29 530.2 482.43 530.33 486.45 518.91 487.56 515.33 486.18 512.41 488.05 508.85 487.12 509.45 482.04 503.76 481.65 502.71 484.1 494.91 483.45 496.15 474.91 492.78 473.31 488.38 473.72 485.57 478.08 478.13 478.01 476.6 472.06 471.41 471.3 Z"/>
+<path class="on" data-s="san-luis-potosi" style="--n:2" d="M 540.43 366.55 545.35 376.84 541.21 380.16 543.03 383.46 557.79 388.94 563.69 386.55 568.28 394.67 578.84 397.62 583.16 397.89 584.73 396.27 589.78 395.68 598.15 401.09 598.68 405.19 595.74 411.55 592.82 411.92 594.69 419.9 590.14 422.49 589.59 425.28 593.49 428.26 594.12 432.85 591.74 433.71 591.64 439.74 583.74 441.21 579.69 437.12 576.14 438.03 570.58 425.17 566.06 428.92 564.46 432.25 558.01 433.83 552.81 429.45 550.46 432.98 544.69 431.6 540.62 428.18 529.36 423.81 527.61 424.91 526.17 429.84 521.8 430.68 510.3 421.33 500.12 420.6 497.84 416.92 493.64 418.8 491.21 418.12 497.92 408.57 495.94 399.11 498.56 394.71 496.84 390.74 491.4 390.07 487.4 394.12 482.94 395.9 480.53 394.72 476.43 388.68 470.89 384.68 466.36 376.39 466.31 368.89 468.43 361.03 472.4 362.85 476.92 359.2 480.63 354.56 484.41 352.74 486.17 349.96 500.18 339.47 508.51 325.58 512.65 322.05 514 318.46 521.39 328.69 521.7 338.08 522.54 341.57 525.68 345.52 525.52 351.37 526.9 356.76 526.4 360.26 527.54 367.15 531.33 366.19 540.43 366.55 Z"/>
+<path class="on" data-s="zacatecas" style="--n:1" d="M 452.61 299.79 455.47 298.11 469.08 296.76 479.49 299.96 482.59 304.98 488.49 307 489.05 309.76 492.81 311.85 496.81 309.55 501.64 310.09 505.02 315.75 510.76 316.78 514 318.46 512.65 322.05 508.51 325.58 500.18 339.47 486.17 349.96 484.41 352.74 480.63 354.56 476.92 359.2 472.4 362.85 468.43 361.03 466.31 368.89 466.36 376.39 470.89 384.68 476.43 388.68 480.53 394.72 482.94 395.9 487.4 394.12 491.4 390.07 496.84 390.74 498.56 394.71 495.94 399.11 497.92 408.57 491.21 418.12 487.7 414.85 482.89 413.69 480.11 411.69 475.54 407.84 475.27 403.2 467.06 398.85 463.12 397.82 457.48 401.14 453.74 401.08 452.81 404.51 446.15 414.7 445.64 417.72 448.89 421.44 448.32 426.59 452.95 428.06 451.38 434.17 443.51 438.46 438.67 439.03 438.49 447.12 432.59 445.81 428.08 443.16 420.29 441.52 415.03 437.65 417.86 430.72 422.93 426.67 422.75 418.74 427.09 414.7 430.92 412.67 435.46 412.23 439.29 403.02 436.38 399.82 428.25 393.23 426.37 396.84 428.68 399.37 425.61 403.25 424.18 407.14 417.72 407 417.64 400.23 420.27 392.87 418.64 390.4 415.09 391.52 411.97 404.72 410.65 399.32 412.04 391.16 413.97 389.16 414.57 385.12 407.66 383.68 407.27 390.88 409.46 393.99 408.66 398.04 402.4 399.25 395.62 402.03 396.28 400.04 399.95 388.24 400.88 370.94 402.94 367.56 403.76 359.37 409.49 354.64 412.64 344.32 413.27 335.77 418.85 333.03 424.09 326.56 428.09 323.49 433.16 321.14 448.05 324.21 458.45 321.91 458.45 309.13 452.61 299.79 Z"/>
+<path class="on" data-s="aguascalientes" style="--n:3" d="M 480.11 411.69 478.54 413.95 473.17 417.23 472.12 420.81 466.95 424.1 457.29 423.04 453.33 420.58 448.89 421.44 445.64 417.72 446.15 414.7 452.81 404.51 453.74 401.08 457.48 401.14 463.12 397.82 467.06 398.85 475.27 403.2 475.54 407.84 480.11 411.69 Z"/>
+<path class="on" data-s="cdmx" style="--n:10" d="M 569.33 515.95 567.56 510.29 570.06 507.93 574.63 500.15 580.59 511.36 580.55 517.67 577.82 518.88 569.33 515.95 Z"/>
+</svg><p class="map-tip" id="maptip" aria-hidden="true"></p></div>
   </div>
 </section>
 
-<!-- ============================================================
-     9 · COBERTURA NACIONAL
-     ============================================================ -->
-<section class="sec sec--soft" id="cobertura">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">11 · Cobertura nacional</p>
-      <h2>
-        <span>Presencia en 12 estados</span>
-        <span class="indent accent">de la República</span>
-      </h2>
-      <p class="sub">
-        Contamos con permiso federal para prestar servicios en todo el territorio nacional y con
-        presencia operativa y atención localizada en los siguientes estados.
-      </p>
-    </div>
-
-    <div class="cover mt rv">
-      <div class="map"><img src="img/mapa.png" alt="Mapa de cobertura de Enlace Operativo en México"></div>
-      <div class="states">
-        <div>Estado de México</div>
-        <div>Ciudad de México</div>
-        <div>Nuevo León</div>
-        <div>San Luis Potosí</div>
-        <div>Aguascalientes</div>
-        <div>Zacatecas</div>
-        <div>Jalisco</div>
-        <div>Michoacán</div>
-        <div>Guanajuato</div>
-        <div>Querétaro</div>
-        <div>Nayarit</div>
-        <div>Morelos</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     10 · VÍNCULO COMERCIAL
-     ============================================================ -->
-<section class="sec sec--alt">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">12 · Vínculo comercial</p>
-      <h2>
-        <span>Clientes que confían</span>
-        <span class="indent accent">en nosotros</span>
-      </h2>
-      <p class="sub">
-        Relaciones comerciales basadas en la confianza y el compromiso, con soluciones
-        personalizadas respaldadas por nuestra experiencia en el sector.
-      </p>
-    </div>
-
-    <div class="logos mt rv">
-      <div><img src="img/clientes/tv-azteca.png" alt="TV Azteca"></div>
-      <div><img src="img/clientes/grupo-salinas.png" alt="Grupo Salinas"></div>
-      <div><img src="img/clientes/chedraui.png" alt="Chedraui"></div>
-      <div><img src="img/clientes/fresko.png" alt="Fresko La Comer"></div>
-      <div><img src="img/clientes/uam.png" alt="Universidad Autónoma Metropolitana"></div>
-      <div><img src="img/clientes/ampm.png" alt="Grupo AMPM"></div>
-      <div><img src="img/clientes/stiva.png" alt="Stiva"></div>
-      <div><img src="img/clientes/puerto-madero.png" alt="Puerto Madero"></div>
-      <div><img src="img/clientes/garibaldi.png" alt="Garibaldi"></div>
-      <div><img src="img/clientes/las-alcobas.png" alt="Las Alcobas"></div>
-      <div><img src="img/clientes/polarea.png" alt="Polárea Nuevo Polanco"></div>
-      <div><img src="img/clientes/citadina.png" alt="Citadina"></div>
-      <div><img src="img/clientes/marilys.png" alt="Marilys Banquetes"></div>
-      <div><img src="img/clientes/ipanti.png" alt="Escuela Ipanti"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     11 · CONTACTO
-     ============================================================ -->
+<!-- CONTACTO -->
 <section class="contact" id="contacto">
   <div class="wrap">
-    <p class="eyebrow">13 · Contacto</p>
-    <h2>
-      <span>Hablemos de</span>
-      <span class="indent accent">su seguridad</span>
-    </h2>
-
-    <div class="contact-grid">
-      <div class="cbox">
-        <h4>Teléfonos</h4>
-        <a href="tel:+525511062161">55 1106 2161</a>
-        <a href="tel:+525591307754">55 9130 7754</a>
-        <h4 style="margin-top:22px">WhatsApp</h4>
-        <a href="https://wa.me/525544495379" target="_blank" rel="noopener">55 4449 5379</a>
+    <div class="contact-top">
+      <div data-r>
+        <p class="tag">Contacto</p>
+        <h2>Hablemos de su seguridad</h2>
+        <div class="ctas">
+          <a class="btn btn-white" href="https://wa.me/525544495379" target="_blank" rel="noopener">Escribir por WhatsApp <svg class="i"><use href="#whatsapp-logo"/></svg></a>
+          <a class="btn btn-line" href="mailto:seguridadprivadaenlaceoperativo@gmail.com">Enviar correo <svg class="i"><use href="#envelope-simple"/></svg></a>
+        </div>
       </div>
-      <div class="cbox">
-        <h4>Dirección</h4>
-        <p>Río Volga 3 Bis, 2º piso<br>Col. Cuauhtémoc, Del. Cuauhtémoc<br>CDMX · C.P. 06500</p>
-        <h4 style="margin-top:22px">Horario de atención</h4>
+      <dl class="phones" data-r>
+        <div><dt>Teléfonos</dt><dd><a href="tel:+525511062161">55 1106 2161</a></dd><dd><a href="tel:+525591307754">55 9130 7754</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/525544495379" target="_blank" rel="noopener">55 4449 5379</a></dd></div>
+      </dl>
+    </div>
+    <div class="contact-grid" data-r>
+      <div>
+        <h3>Dirección</h3>
+        <p>Río Volga 3 Bis, 2º piso<br>Col. Cuauhtémoc, Del. Cuauhtémoc<br>CDMX, C.P. 06500</p>
+        <h3>Horario de atención</h3>
         <p>Lunes a viernes<br>9:00 a 18:00 hrs</p>
       </div>
-      <div class="cbox">
-        <h4>Correo electrónico</h4>
-        <a href="mailto:seguridadprivadaenlaceoperativo@gmail.com">seguridadprivadaenlaceoperativo@gmail.com</a>
-        <a href="mailto:admon.enlaceoperativo@hotmail.com">admon.enlaceoperativo@hotmail.com</a>
-        <a href="mailto:asis.enlaceoperativo@eosp.mx">asis.enlaceoperativo@eosp.mx</a>
-        <a href="mailto:quejasysugerenciasenlace@eosp.mx">quejasysugerenciasenlace@eosp.mx</a>
+      <div>
+        <h3>Correo electrónico</h3>
+        <ul>
+          <li><a href="mailto:seguridadprivadaenlaceoperativo@gmail.com">seguridadprivadaenlaceoperativo@gmail.com</a></li>
+          <li><a href="mailto:admon.enlaceoperativo@hotmail.com">admon.enlaceoperativo@hotmail.com</a></li>
+          <li><a href="mailto:asis.enlaceoperativo@eosp.mx">asis.enlaceoperativo@eosp.mx</a></li>
+          <li><a href="mailto:quejasysugerenciasenlace@eosp.mx">quejasysugerenciasenlace@eosp.mx</a></li>
+        </ul>
       </div>
-      <div class="cbox">
-        <h4>Sitio web</h4>
-        <a href="http://www.enlaceoperativoseguridad.com" target="_blank" rel="noopener">enlaceoperativoseguridad.com</a>
-        <h4 style="margin-top:22px">Redes sociales</h4>
-        <p>Facebook · Instagram<br>TikTok · YouTube<br>
-          <span style="color:#7e878c;font-size:12.5px">Seguridad Privada Enlace Operativo</span>
-        </p>
+      <div>
+        <h3>Sitio web</h3>
+        <p><a href="http://www.enlaceoperativoseguridad.com" target="_blank" rel="noopener">enlaceoperativoseguridad.com</a></p>
+        <h3>Redes sociales</h3>
+        <p>Facebook, Instagram, TikTok, YouTube<br>Seguridad Privada Enlace Operativo</p>
       </div>
-    </div>
-
-    <div class="contact-cta">
-      <a class="btn" href="https://wa.me/525544495379" target="_blank" rel="noopener">
-        Escribir por WhatsApp <span class="tail"></span>
-      </a>
-      <a class="btn btn-dark" href="mailto:seguridadprivadaenlaceoperativo@gmail.com">
-        Enviar correo <span class="tail"></span>
-      </a>
     </div>
   </div>
 </section>
-
-<!-- Botón flotante de WhatsApp -->
-<a class="wa-float" href="https://wa.me/525544495379?text=Hola%2C%20me%20interesa%20solicitar%20una%20propuesta%20de%20seguridad%20privada." target="_blank" rel="noopener"
-   aria-label="Escribir por WhatsApp al 55 4449 5379" title="Escribir por WhatsApp">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-3.2 4.1c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.45-1.35-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47z"/>
-  </svg>
-  <span class="wa-label">WhatsApp</span>
-</a>
+</main>
 
 <footer class="foot">
-  <span>Enlace Operativo de Seguridad Privada · E.O.S.P., S.A. de C.V.</span>
-  <span>Permiso federal DGSP/193-16/3178</span>
-  <span>Río Volga 3 Bis · CDMX</span>
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Enlace Operativo de Seguridad Privada" width="442" height="480" loading="lazy">
+    <p>Enlace Operativo de Seguridad Privada<br>E.O.S.P., S.A. de C.V.</p>
+    <p>Permiso federal<br><span class="nb">DGSP/193-16/3178</span></p>
+    <p>Río Volga 3 Bis<br>CDMX</p>
+  </div>
 </footer>
 
-<script>
-/* ------------------------------------------------------------
-   Menú móvil
-   ------------------------------------------------------------ */
-(function(){
-  var b=document.getElementById('burger'), m=document.getElementById('mmenu');
-  if(!b||!m) return;
-  b.addEventListener('click',function(){
-    var open=m.classList.toggle('open');
-    b.setAttribute('aria-expanded',open?'true':'false');
-  });
-  m.addEventListener('click',function(e){
-    if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}
-  });
-})();
+<a class="wa off" href="https://wa.me/525544495379?text=Hola%2C%20me%20interesa%20solicitar%20una%20propuesta%20de%20seguridad%20privada." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 4449 5379"><svg class="i"><use href="#whatsapp-logo"/></svg><span class="sr">WhatsApp</span></a>
 
-/* ------------------------------------------------------------
-   Reproducción robusta de los videos de fondo: siempre en
-   silencio antes de reproducir, reintento cada segundo y al
-   primer click / touch del visitante.
-   ------------------------------------------------------------ */
-(function(){
-  var vids=[].slice.call(document.querySelectorAll('video'));
-  if(!vids.length) return;
-  function play(){
-    vids.forEach(function(v){
-      try{
-        v.muted=true;
-        var p=v.play();
-        if(p&&typeof p.catch==='function'){p.catch(function(){});}
-      }catch(e){}
-    });
-  }
-  play();
-  setInterval(play,1000);
-  document.addEventListener('click',play);
-  document.addEventListener('touchstart',play);
-})();
-
-/* ------------------------------------------------------------
-   Aparición al hacer scroll · con red de seguridad para que
-   ningún bloque pueda quedarse invisible.
-   ------------------------------------------------------------ */
-(function(){
-  var els=[].slice.call(document.querySelectorAll('.rv'));
-  if(!els.length) return;
-  function showAll(){els.forEach(function(el){el.classList.add('in');});}
-  if(!('IntersectionObserver' in window)){showAll();return;}
-  document.documentElement.classList.add('reveal-ready');
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
-    });
-  },{rootMargin:'0px 0px -8% 0px',threshold:.05});
-  els.forEach(function(el){io.observe(el);});
-  function sweep(){
-    var vh=window.innerHeight||0;
-    els.forEach(function(el){
-      if(el.classList.contains('in')) return;
-      var r=el.getBoundingClientRect();
-      if(r.top<vh*0.92 && r.bottom>0){el.classList.add('in');}
-    });
-  }
-  window.addEventListener('scroll',sweep,{passive:true});
-  window.addEventListener('resize',sweep);
-  sweep();
-  setTimeout(sweep,600);
-  setTimeout(showAll,3000);
-})();
-</script>
+<script src="main.js" defer></script>
 </body>
 </html>

@@ -5,16 +5,19 @@ Landing page estática de **Enlace Operativo de Seguridad Privada, E.O.S.P., S.A
 Empresa 100% mexicana con más de 10 años de experiencia y permiso federal
 `DGSP/193-16/3178` para todo el territorio nacional.
 
+Publicada en https://www.enlaceoperativo.mx (Vercel). Lo que entra a `main` sale
+en producción.
+
 ## Contenido
 
-Un único `index.html` (HTML + CSS + JS en línea, sin build ni dependencias) y la
-carpeta `img/` con el logo, las fotografías del personal, los uniformes, la
-flotilla, el mapa de cobertura y los logos de clientes.
+HTML, CSS y JavaScript sin build ni dependencias:
 
-Secciones: hero, cifras, quiénes somos, pilares, servicios, servicios
-especializados, personal y perfil del guardia, uniformes, equipo y tecnología,
-unidades de supervisión, autorizaciones, cobertura nacional, vínculo comercial y
-contacto.
+- `index.html`: todo el contenido, los íconos y el mapa de cobertura (SVG).
+- `styles.css`: estilos. Los colores y medidas base están en `:root`.
+- `main.js`: menú móvil, aparición al hacer scroll, videos, mapa y botón de WhatsApp.
+- `img/`: logo, fotografías, uniformes, flotilla y logos de clientes, en WebP.
+- `video/`: los dos videos y su imagen de portada.
+- `fonts/`: tipografía Hanken Grotesk.
 
 ## Cómo verlo
 
@@ -28,13 +31,10 @@ Y entrá a http://localhost:4321
 
 ## Notas técnicas
 
-- Tipografía **Quantico** (400 / 700) desde Google Fonts, con fallback
-  `Arial Narrow, sans-serif`.
-- Acento `#15BCDF`, base `#F2F1F0` y una escalera de grises para las secciones.
-- Los dos videos de fondo se sirven desde un CDN externo. Están en silencio, en
-  loop, con `playsinline` y un reintento de `play()` cada segundo y al primer
-  click o touch, para sobrevivir a las políticas de autoplay.
-- Punto de quiebre móvil en 700px: el video pasa arriba sin recorte y el
-  titular arranca justo debajo.
-- La aparición al hacer scroll usa `IntersectionObserver` con red de seguridad:
-  si el observador no responde, el contenido queda visible igual.
+- Tipografía **Hanken Grotesk** (300 a 700) servida desde el propio sitio.
+- Azul noche `#0A1124`, gris `#F3F5F9` y el azul del logo `#2F2FD3`, reservado
+  para botones, enlaces y el mapa.
+- Los videos están en silencio y en loop, y solo se reproducen cuando se ven.
+- Puntos de quiebre en 1180, 960 y 680px. El menú móvil aparece desde 960px.
+- Respeta `prefers-reduced-motion` y el contenido se lee aunque falle el
+  JavaScript.
